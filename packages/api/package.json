@@ -18,7 +18,7 @@
     "dependencies": {
         "@frescari/db": "workspace:*",
         "@frescari/validators": "workspace:*",
-        "@trpc/server": "^11.29.7",
+        "@trpc/server": "^11.31.6",
         "bullmq": "^5.81.6",
         "drizzle-orm": "0.45.4",
         "ioredis": "^5.11.1",
