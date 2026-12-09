@@ -240,6 +240,62 @@ export function getServiceJsonLd({
   };
 }
 
+// The founder, as told on /sobre. Only facts he gave: name, town, the job
+// that showed him the problem. The employer is deliberately not named.
+export const FOUNDER = {
+  homeTown: "Pirangi",
+  image: "/sobre/mateus-oliveira.jpg",
+  name: "Mateus Oliveira",
+  path: "/sobre",
+  state: "SP",
+} as const;
+
+const FOUNDER_REF = () => ({
+  "@id": `${buildCanonicalUrl(FOUNDER.path)}#founder`,
+});
+
+export function getFounderJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@id": FOUNDER_REF()["@id"],
+    "@type": "Person",
+    description:
+      "Fundador da Frescari. Encarregado do setor de hortifruti de uma grande rede de supermercados, criou a plataforma para aproximar produtores e compradores.",
+    homeLocation: {
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        addressCountry: "BR",
+        addressLocality: FOUNDER.homeTown,
+        addressRegion: FOUNDER.state,
+      },
+      name: `${FOUNDER.homeTown}, ${FOUNDER.state}`,
+    },
+    image: buildCanonicalUrl(FOUNDER.image),
+    jobTitle: "Fundador",
+    knowsAbout: ["Hortifruti", "Varejo de alimentos", "Gestão de perdas"],
+    name: FOUNDER.name,
+    url: buildCanonicalUrl(FOUNDER.path),
+    worksFor: ORGANIZATION_REF(),
+  };
+}
+
+export function getAboutPageJsonLd(description: string) {
+  const url = buildCanonicalUrl(FOUNDER.path);
+
+  return {
+    "@context": "https://schema.org",
+    "@id": `${url}#webpage`,
+    "@type": "AboutPage",
+    about: ORGANIZATION_REF(),
+    description,
+    inLanguage: SITE_LANGUAGE,
+    mainEntity: ORGANIZATION_REF(),
+    name: `Sobre a ${SITE_NAME}`,
+    url,
+  };
+}
+
 export function getOrganizationJsonLd() {
   const organization: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -248,6 +304,7 @@ export function getOrganizationJsonLd() {
     areaServed: "BR",
     availableLanguage: [SITE_LANGUAGE],
     description: SITE_DEFAULT_DESCRIPTION,
+    founder: FOUNDER_REF(),
     image: [buildCanonicalUrl(DEFAULT_OG_IMAGE_PATH)],
     logo: buildCanonicalUrl("/web-app-manifest-512x512.png"),
     name: SITE_NAME,

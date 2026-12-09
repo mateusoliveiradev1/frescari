@@ -26,6 +26,7 @@
 - [Catálogo](https://frescari.com.br/catalogo): os lotes publicados pelos produtores, por categoria e por cidade. Os primeiros produtores ainda estão cadastrando a oferta.
 - [Para restaurantes](https://frescari.com.br/para-restaurantes): como comprar.
 - [Para produtores](https://frescari.com.br/para-produtores): como vender e quanto custa.
+- [Sobre](https://frescari.com.br/sobre): quem criou a Frescari e por quê. Fundador: Mateus Oliveira, de Pirangi (SP), encarregado do setor de hortifruti de uma grande rede de supermercados.
 
 ## Ferramentas grátis (sem cadastro)
 

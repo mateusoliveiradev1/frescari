@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Button } from "@frescari/ui";
 import { ScrollReveal } from "../components/scroll-reveal";
-import { BrandLogo } from "@/components/brand-logo";
 import { getHomeJsonLd, serializeSeoJsonLd } from "@/lib/seo";
 import {
   DirectProducerIcon,
@@ -140,23 +139,6 @@ const faq = [
   },
 ];
 
-const FOOTER_LINKS = [
-  { href: "/para-restaurantes", label: "Para restaurantes" },
-  { href: "/para-produtores", label: "Para produtores" },
-  { href: "/catalogo", label: "Catálogo" },
-  {
-    href: "/ferramentas/calculadora-margem-hortifruti",
-    label: "Calculadora de margem",
-  },
-  {
-    href: "/ferramentas/simulador-desperdicio",
-    label: "Simulador de desperdício",
-  },
-  { href: "/termos", label: "Termos" },
-  { href: "/privacidade", label: "Privacidade" },
-];
-
-const currentYear = new Date().getFullYear();
 const homeStructuredData = getHomeJsonLd();
 
 export default function Home() {
@@ -475,29 +457,6 @@ export default function Home() {
           </div>
         </ScrollReveal>
       </section>
-
-      <footer className="border-t border-soil/8 bg-cream py-10">
-        <div className="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-4 px-6 md:px-8 sm:flex-row lg:px-12">
-          <BrandLogo size="sm" />
-          <nav
-            aria-label="Links do rodapé"
-            className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-xs font-semibold text-bark"
-          >
-            {FOOTER_LINKS.map((link) => (
-              <Link
-                className="inline-flex min-h-6 items-center py-1 hover:text-forest"
-                href={link.href}
-                key={link.href}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-          <p className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-bark/60">
-            © {currentYear} Frescari - Marketplace B2B de hortifruti.
-          </p>
-        </div>
-      </footer>
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { DM_Sans, Playfair_Display } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Toaster } from "sonner";
 
+import { SiteFooter } from "@/components/site-footer";
 import { GlobalNav } from "@/components/global-nav";
 import { sanitizeEnvValue } from "@/lib/env";
 import {
@@ -100,6 +101,7 @@ export default function RootLayout({
           <div id="conteudo-principal" tabIndex={-1}>
             {children}
           </div>
+          <SiteFooter />
           <Toaster closeButton position="top-right" richColors />
         </TRPCProvider>
         <Analytics />
