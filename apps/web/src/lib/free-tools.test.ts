@@ -25,6 +25,16 @@ test("worked examples quoted on the tool pages", () => {
     },
   );
 
+  // /guias/fator-de-correcao-hortifruti: R$ 6,00, 25% loss, 30% margin.
+  const guide = calculateSellingPrice({
+    purchaseCost: 6,
+    lossPercent: 25,
+    extraCostPerUnit: 0,
+    marginPercent: 30,
+  });
+  assert.equal(guide?.effectiveCost, 8);
+  assert.equal(guide?.sellingPrice, 11.43);
+
   const waste = simulateWaste({
     weeklyPurchases: 3000,
     lossPercent: 12,

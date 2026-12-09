@@ -3,14 +3,22 @@ import { BrandLogo } from "@/components/brand-logo";
 import {
   getLegalDocument,
   getLegalDocumentJsonLd,
+  getLegalDocumentPath,
   legalDocumentLinks,
   type LegalDocumentSlug,
 } from "@/lib/legal-documents";
-import { serializeSeoJsonLd } from "@/lib/seo";
+import { getBreadcrumbJsonLd, serializeSeoJsonLd } from "@/lib/seo";
 
 export function LegalDocumentPage({ slug }: { slug: LegalDocumentSlug }) {
   const document = getLegalDocument(slug);
-  const structuredData = serializeSeoJsonLd(getLegalDocumentJsonLd(slug));
+  const path = getLegalDocumentPath(slug);
+  const structuredData = serializeSeoJsonLd([
+    getLegalDocumentJsonLd(slug),
+    getBreadcrumbJsonLd(path, [
+      { name: "Início", path: "/" },
+      { name: document.title, path },
+    ]),
+  ]);
   const relatedDocuments = legalDocumentLinks.filter(
     (item) => item.slug !== slug,
   );

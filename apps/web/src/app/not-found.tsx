@@ -8,7 +8,9 @@ export const metadata: Metadata = {
   alternates: { canonical: null },
   description: "A página que você procurou não existe ou mudou de endereço.",
   openGraph: null,
-  robots: { follow: true, index: false },
+  // null clears the layout's "index, follow"; Next adds its own
+  // "noindex" to every 404, so exactly one robots tag remains.
+  robots: null,
   title: "Página não encontrada | Frescari",
 };
 

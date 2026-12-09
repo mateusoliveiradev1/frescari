@@ -130,6 +130,17 @@ export default function ToolsHubPage() {
           </div>
         </section>
 
+        <p className="text-sm leading-relaxed text-bark">
+          Guia:{" "}
+          <Link
+            href="/guias/fator-de-correcao-hortifruti"
+            className="font-semibold text-forest hover:underline"
+          >
+            fator de correção de hortifruti, como calcular e usar
+          </Link>
+          , para descobrir a quebra que vai na calculadora.
+        </p>
+
         <section className="space-y-3 text-sm leading-relaxed text-bark">
           <h2 className="font-display text-2xl font-bold text-soil">
             Por que a Frescari oferece isso de graça

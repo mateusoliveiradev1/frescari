@@ -58,6 +58,7 @@ export async function GET(): Promise<Response> {
       "/ferramentas",
       "/ferramentas/calculadora-margem-hortifruti",
       "/ferramentas/simulador-desperdicio",
+      "/guias/fator-de-correcao-hortifruti",
     ].map(
       (path) => [`${siteUrl}${path}`, { url: `${siteUrl}${path}` }] as const,
     ),

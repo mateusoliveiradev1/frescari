@@ -17,7 +17,7 @@ import {
   type PublicCatalogLot,
 } from "@/lib/catalog-public";
 import { getSiteUrl, sanitizeText, serializeJsonLd } from "@/lib/catalog-seo";
-import { buildSeoMetadata } from "@/lib/seo";
+import { buildSeoMetadata, getBreadcrumbJsonLd } from "@/lib/seo";
 
 export const revalidate = 3600;
 
@@ -45,7 +45,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = sanitizeText(
     lots.length > 0
       ? `${lots.length} lotes de frutas, legumes e verduras publicados por produtores, em ${categories.length} categorias, com preço, data de colheita e quantidade disponível.`
-      : "Lotes de frutas, legumes e verduras publicados direto pelos produtores, com preço, data de colheita e quantidade. Veja como comprar e como vender.",
+      : "Os produtores estão cadastrando os primeiros lotes. Cada lote mostra preço, data de colheita e quantidade. Crie sua conta de comprador grátis.",
     160,
   );
   return buildSeoMetadata({
@@ -199,6 +199,7 @@ async function CatalogPageContent({ siteUrl }: { siteUrl: string }) {
   const regions = buildSupplierRegionSummaries(lots);
   const catalogJsonLd = {
     "@context": "https://schema.org",
+    "@id": `${siteUrl}/catalogo#webpage`,
     "@type": "CollectionPage",
     name: "Catálogo Frescari",
     description: sanitizeText(
@@ -230,24 +231,33 @@ async function CatalogPageContent({ siteUrl }: { siteUrl: string }) {
         url: `${siteUrl}${region.path}`,
       })),
     ],
-    mainEntity: {
-      "@type": "ItemList",
-      numberOfItems: lots.length,
-      itemListElement: lots.slice(0, 12).map((lot, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name: sanitizeText(lot.productName),
-        url: `${siteUrl}${lot.productPath}`,
-      })),
-    },
+    // An ItemList with zero items says nothing: emit it only with lots.
+    ...(lots.length > 0 && {
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: lots.length,
+        itemListElement: lots.slice(0, 12).map((lot, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: sanitizeText(lot.productName),
+          url: `${siteUrl}${lot.productPath}`,
+        })),
+      },
+    }),
   };
+  const catalogBreadcrumbJsonLd = getBreadcrumbJsonLd("/catalogo", [
+    { name: "Início", path: "/" },
+    { name: "Catálogo", path: "/catalogo" },
+  ]);
 
   return (
     <div className="min-h-screen bg-cream">
       <CheckoutCancelledNotice />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(catalogJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd([catalogJsonLd, catalogBreadcrumbJsonLd]),
+        }}
       />
 
       <main className="max-w-[1400px] mx-auto px-6 py-16 lg:px-12 lg:py-20 space-y-12">

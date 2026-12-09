@@ -110,7 +110,7 @@ const steps = [
 const buyerPoints = [
   "Sem mensalidade: você paga só os produtos e o frete.",
   "Pagamento com cartão pelo Stripe. A Frescari não vê os dados do seu cartão.",
-  "Cancele em Meus Pedidos antes da separação, com estorno automático.",
+  "Cancele em Meus Pedidos antes da separação, com estorno automático nas condições da política de cancelamento.",
   "Pedido separado por produtor, cada um com o seu frete e a sua entrega.",
 ];
 
@@ -432,8 +432,8 @@ export default function Home() {
                 Comece pelo catálogo.
               </h2>
               <p className="max-w-2xl font-sans text-base leading-relaxed text-sage/78">
-                Veja o que os produtores estão vendendo. Criar a conta leva um
-                minuto.
+                Acompanhe os lotes que os primeiros produtores estão publicando.
+                Criar a conta leva um minuto.
               </p>
             </div>
 

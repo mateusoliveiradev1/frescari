@@ -5,7 +5,11 @@ import { AnswerBlock } from "@/components/answer-block";
 import { FreeToolsCallout } from "@/components/free-tools-callout";
 import { buildFaqPageJsonLd } from "@/lib/catalog-commercial";
 import { serializeJsonLd } from "@/lib/catalog-seo";
-import { buildSeoMetadata, getServiceJsonLd } from "@/lib/seo";
+import {
+  buildSeoMetadata,
+  getBreadcrumbJsonLd,
+  getServiceJsonLd,
+} from "@/lib/seo";
 
 // Landing page for buyers (restaurants, markets, kitchens). Every claim here
 // maps to something the platform does today; keep it that way when editing.
@@ -80,7 +84,7 @@ const FAQ = [
   {
     question: "E se eu precisar cancelar?",
     answer:
-      "Você pode cancelar em Meus Pedidos antes de o produtor começar a separar o pedido. O valor volta automaticamente para o seu cartão.",
+      "Você pode cancelar em Meus Pedidos antes de o produtor começar a separar o pedido. O valor volta automaticamente para o seu cartão, nas condições da política de cancelamento.",
   },
   {
     question: "Como funciona a compra por peso?",
@@ -114,6 +118,10 @@ export default function ForRestaurantsPage() {
               path: PAGE_PATH,
               serviceType: "Marketplace B2B de hortifruti",
             }),
+            getBreadcrumbJsonLd(PAGE_PATH, [
+              { name: "Início", path: "/" },
+              { name: "Para restaurantes", path: PAGE_PATH },
+            ]),
           ]),
         }}
       />
@@ -254,8 +262,8 @@ export default function ForRestaurantsPage() {
               Comece pelo catálogo
             </h2>
             <p className="max-w-xl text-sm leading-relaxed text-cream/80">
-              Veja o que os produtores estão vendendo hoje. Criar a conta leva
-              um minuto.
+              Os primeiros produtores estão publicando os lotes. Crie sua conta
+              grátis em um minuto e acompanhe o que chega.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

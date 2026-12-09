@@ -76,7 +76,7 @@ const LEGAL_OPERATOR_ADDRESS_LINE = LEGAL_OPERATOR_ADDRESS
 const LEGAL_OPERATOR_LEGAL_LINE = `${LEGAL_OPERATOR_NAME}, ${LEGAL_OPERATOR_REGISTRY_LINE}, ${LEGAL_OPERATOR_ADDRESS_LINE}`;
 const LEGAL_DOCUMENT_FALLBACK = `${LEGAL_OPERATOR_DOCUMENT_KIND} informado nos canais oficiais de atendimento`;
 const CONSUMER_FORUM_PARAGRAPH =
-  "Sem prejuizo do foro especial previsto em lei para consumidores, eventuais controversias serão submetidas ao foro competente definido pela legislação brasileira aplicável.";
+  "Sem prejuízo do foro especial previsto em lei para consumidores, eventuais controversias serão submetidas ao foro competente definido pela legislação brasileira aplicável.";
 const GENERAL_FORUM_PARAGRAPH =
   "Eventuais controversias serão submetidas ao foro competente definido pela legislação brasileira aplicável.";
 
@@ -92,15 +92,15 @@ function resolveLegalContent(value: string): string {
         `Solicitações relacionadas ao exercício de direitos, dúvidas sobre tratamento e reclamações de privacidade devem ser encaminhadas ao canal de privacidade da Frescari: ${LEGAL_PRIVACY_EMAIL}. A Frescari se compromete a responder dentro de prazo razoável, observado o regime aplicável da LGPD.`,
       )
       .replaceAll(
-        "Fica eleito o foro da comarca de [CIDADE/UF] como competente para dirimir eventuais controversias oriundas deste instrumento, sem prejuizo da competência de foro especial prevista em lei para consumidores.",
+        "Fica eleito o foro da comarca de [CIDADE/UF] como competente para dirimir eventuais controversias oriundas deste instrumento, sem prejuízo da competência de foro especial prevista em lei para consumidores.",
         CONSUMER_FORUM_PARAGRAPH,
       )
       .replaceAll(
-        "Fica eleito o foro da comarca de [CIDADE/UF] como competente para dirimir eventuais controversias, sem prejuizo do foro especial previsto em lei para consumidores.",
+        "Fica eleito o foro da comarca de [CIDADE/UF] como competente para dirimir eventuais controversias, sem prejuízo do foro especial previsto em lei para consumidores.",
         CONSUMER_FORUM_PARAGRAPH,
       )
       .replaceAll(
-        "Fica eleito o foro da comarca de [CIDADE/UF] para dirimir eventuais controversias, sem prejuizo do foro especial do consumidor.",
+        "Fica eleito o foro da comarca de [CIDADE/UF] para dirimir eventuais controversias, sem prejuízo do foro especial do consumidor.",
         CONSUMER_FORUM_PARAGRAPH,
       )
       .replaceAll(
@@ -226,7 +226,7 @@ const legalDocuments = {
       {
         title: "9. Reclamações e canais de atendimento",
         paragraphs: [
-          "O usuário pode registrar reclamações, sugestoes e solicitações pelo canal oficial de suporte da Frescari em [EMAIL DE SUPORTE]. A Frescari compromete-se a responder em prazo razoável conforme a natureza da solicitação.",
+          "O usuário pode registrar reclamações, sugestões e solicitações pelo canal oficial de suporte da Frescari em [EMAIL DE SUPORTE]. A Frescari compromete-se a responder em prazo razoável conforme a natureza da solicitação.",
           "Caso a demanda não seja resolvida diretamente com a Frescari, o usuário também pode recorrer ao Procon de sua municipalidade ou ao portal consumidor.gov.br, conforme previsto na legislação de defesa do consumidor.",
         ],
       },
@@ -234,7 +234,7 @@ const legalDocuments = {
         title: "10. Lei aplicável e foro",
         paragraphs: [
           "Estes Termos de Uso são regidos pela legislação brasileira, em especial pelo Código Civil, pelo Código de Defesa do Consumidor (Lei no 8.078/1990) e pelo Marco Civil da Internet (Lei no 12.965/2014).",
-          "Fica eleito o foro da comarca de [CIDADE/UF] como competente para dirimir eventuais controversias oriundas deste instrumento, sem prejuizo da competência de foro especial prevista em lei para consumidores.",
+          "Fica eleito o foro da comarca de [CIDADE/UF] como competente para dirimir eventuais controversias oriundas deste instrumento, sem prejuízo da competência de foro especial prevista em lei para consumidores.",
         ],
       },
     ],
@@ -354,7 +354,7 @@ const legalDocuments = {
         paragraphs: [
           "A Frescari disponibiliza a infraestrutura comercial e não substitui a responsabilidade legal, comercial, tributária e operacional das partes pelos atos que lhes competem.",
           "O produtor é responsável pela regularidade do cadastro, pela legitimidade da oferta, pela veracidade das informações do item e pela capacidade de cumprir a operação. O comprador responde pela veracidade das informações de compra, pagamento e recebimento.",
-          "A separação, o transporte e a entrega dos pedidos são de responsabilidade do produtor, que define as condições de frete da sua operação, como taxa base, valor por quilometro, raio máximo de entrega e pedido mínimo. A Frescari calcula o frete a partir dessas condições e intermedia o pagamento, mas não presta serviço de transporte.",
+          "A separação, o transporte e a entrega dos pedidos são de responsabilidade do produtor, que define as condições de frete da sua operação, como taxa base, valor por quilômetro, raio máximo de entrega e pedido mínimo. A Frescari calcula o frete a partir dessas condições e intermedia o pagamento, mas não presta serviço de transporte.",
         ],
       },
       {
@@ -389,7 +389,7 @@ const legalDocuments = {
         title: "7. Lei aplicável e foro",
         paragraphs: [
           "Estes Termos Comerciais são regidos pela legislação brasileira, incluindo o Código de Defesa do Consumidor (Lei no 8.078/1990), o Marco Civil da Internet (Lei no 12.965/2014) e demais normas aplicáveis.",
-          "Fica eleito o foro da comarca de [CIDADE/UF] como competente para dirimir eventuais controversias, sem prejuizo do foro especial previsto em lei para consumidores.",
+          "Fica eleito o foro da comarca de [CIDADE/UF] como competente para dirimir eventuais controversias, sem prejuízo do foro especial previsto em lei para consumidores.",
         ],
       },
     ],
@@ -430,7 +430,7 @@ const legalDocuments = {
       {
         title: "4. Repasse ao produtor",
         paragraphs: [
-          "Quando o pagamento do pedido é confirmado, o valor do produtor (o valor dos produtos menos a comissão, mais o frete) e transferido automaticamente para a conta de recebimento do produtor no parceiro financeiro. Em pedidos com itens vendidos por peso, a transferência ocorre quando o produtor informa o peso final e o pagamento é capturado pelo valor real. O depósito na conta bancaria do produtor segue o calendario de repasses do parceiro financeiro.",
+          "Quando o pagamento do pedido é confirmado, o valor do produtor (o valor dos produtos menos a comissão, mais o frete) é transferido automaticamente para a conta de recebimento do produtor no parceiro financeiro. Em pedidos com itens vendidos por peso, a transferência ocorre quando o produtor informa o peso final e o pagamento é capturado pelo valor real. O depósito na conta bancaria do produtor segue o calendario de repasses do parceiro financeiro.",
           "A Frescari poderá reter temporariamente valores quando houver necessidade de conciliação, investigação de fraude, contestação de pagamento, determinação regulatória ou descumprimento material das políticas da plataforma.",
         ],
       },
@@ -452,7 +452,7 @@ const legalDocuments = {
         title: "7. Lei aplicável e foro",
         paragraphs: [
           "Esta Política é regida pela legislação brasileira, incluindo o Código de Defesa do Consumidor, a Lei de Meios de Pagamento e normas do Banco Central quando aplicáveis.",
-          "Fica eleito o foro da comarca de [CIDADE/UF] para dirimir eventuais controversias, sem prejuizo do foro especial do consumidor.",
+          "Fica eleito o foro da comarca de [CIDADE/UF] para dirimir eventuais controversias, sem prejuízo do foro especial do consumidor.",
         ],
       },
     ],
@@ -498,7 +498,7 @@ const legalDocuments = {
       {
         title: "4. Estornos e ajustes",
         paragraphs: [
-          "Quando houver devolução de valor ao comprador, a plataforma poderá realizar estorno integral ou parcial conforme a natureza do evento, a extensão do prejuizo identificado e as limitações do parceiro de pagamento.",
+          "Quando houver devolução de valor ao comprador, a plataforma poderá realizar estorno integral ou parcial conforme a natureza do evento, a extensão do prejuízo identificado e as limitações do parceiro de pagamento.",
           "Custos de intermediação, taxas de terceiros, despesas operacionais e outros encargos associados ao evento poderão compor o cálculo final de ajuste quando isso estiver alinhado com a regra comercial vigente e com a responsabilidade apurada.",
         ],
       },
@@ -527,7 +527,7 @@ const legalDocuments = {
         title: "8. Lei aplicável e foro",
         paragraphs: [
           "Esta Política é regida pela legislação brasileira, em especial pelo Código de Defesa do Consumidor (Lei no 8.078/1990) e pelo Decreto no 7.962/2013.",
-          "Fica eleito o foro da comarca de [CIDADE/UF] para dirimir eventuais controversias, sem prejuizo do foro especial do consumidor.",
+          "Fica eleito o foro da comarca de [CIDADE/UF] para dirimir eventuais controversias, sem prejuízo do foro especial do consumidor.",
         ],
       },
     ],
