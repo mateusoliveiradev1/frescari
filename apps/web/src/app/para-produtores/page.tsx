@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { FreeToolsCallout } from "@/components/free-tools-callout";
 import { buildFaqPageJsonLd } from "@/lib/catalog-commercial";
 import { serializeJsonLd } from "@/lib/catalog-seo";
-import { buildSeoMetadata } from "@/lib/seo";
+import { buildSeoMetadata, getServiceJsonLd } from "@/lib/seo";
 
 // Landing page for producers. Every claim here maps to something the
 // platform does today (fee: PLATFORM_FEE_RATE in the checkout router; payout
 // rules: /pagamentos-e-repasses). Keep it that way when editing.
 
+const PAGE_PATH = "/para-produtores";
+const DESCRIPTION =
+  "Venda direto para restaurantes e mercados da sua região. Sem mensalidade: 10% sobre os produtos, só quando vende, e o frete é todo seu.";
+
 export const metadata: Metadata = buildSeoMetadata({
   title: "Venda hortifruti direto para restaurantes | Frescari",
-  description:
-    "Venda direto para restaurantes e mercados da sua região. Sem mensalidade: a Frescari cobra 10% sobre os produtos, só quando você vende, e o frete é todo seu.",
-  path: "/para-produtores",
+  description: DESCRIPTION,
+  path: PAGE_PATH,
 });
 
 const PRICING = [
@@ -116,7 +120,16 @@ export default function ForProducersPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(buildFaqPageJsonLd(FAQ)),
+          __html: serializeJsonLd([
+            buildFaqPageJsonLd(FAQ),
+            getServiceJsonLd({
+              audience: "Produtores rurais de hortifruti",
+              description: DESCRIPTION,
+              name: "Venda de hortifruti direto para restaurantes",
+              path: PAGE_PATH,
+              serviceType: "Marketplace B2B de hortifruti",
+            }),
+          ]),
         }}
       />
 
@@ -160,6 +173,13 @@ export default function ForProducersPage() {
           >
             Quanto custa vender
           </h2>
+          {/* A self-contained answer: quotable on its own by search
+              snippets and AI answers, without the cards below. */}
+          <p className="max-w-3xl text-base leading-relaxed text-bark">
+            Vender hortifruti na Frescari não tem mensalidade nem taxa de
+            cadastro. A plataforma fica com 10% do valor dos produtos de cada
+            pedido, só quando há venda, e o frete fica inteiro com o produtor.
+          </p>
           <ul className="grid gap-4 sm:grid-cols-3">
             {PRICING.map((item) => (
               <li
@@ -240,6 +260,8 @@ export default function ForProducersPage() {
             ))}
           </ol>
         </section>
+
+        <FreeToolsCallout heading="Ferramentas grátis para você e seus compradores" />
 
         <section aria-labelledby="duvidas" className="space-y-6">
           <h2

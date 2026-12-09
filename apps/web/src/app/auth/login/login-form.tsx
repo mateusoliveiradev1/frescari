@@ -320,7 +320,7 @@ export function LoginForm() {
                         aria-label={
                           showPassword ? "Ocultar senha" : "Mostrar senha"
                         }
-                        className="absolute inset-y-0 right-3 inline-flex items-center justify-center text-bark/48 transition-colors hover:text-forest focus-visible:outline-none"
+                        className="absolute inset-y-0 right-1 inline-flex w-10 items-center justify-center rounded-lg text-bark/48 transition-colors hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/30"
                         onClick={() => setShowPassword((current) => !current)}
                         type="button"
                       >
@@ -338,7 +338,7 @@ export function LoginForm() {
 
                   <div className="flex justify-end">
                     <Link
-                      className="font-sans text-sm font-bold text-forest underline-offset-4 transition-[color] hover:text-soil hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+                      className="inline-flex min-h-6 items-center py-1 font-sans text-sm font-bold text-forest underline-offset-4 transition-[color] hover:text-soil hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
                       href="/auth/forgot-password"
                     >
                       Esqueci minha senha
@@ -363,7 +363,7 @@ export function LoginForm() {
                   Ainda não tem conta?
                 </p>
                 <Link
-                  className="font-sans text-sm font-bold text-forest underline-offset-4 transition-[color] hover:text-soil hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+                  className="inline-flex min-h-6 items-center justify-center py-1 font-sans text-sm font-bold text-forest underline-offset-4 transition-[color] hover:text-soil hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
                   href="/auth/register"
                 >
                   Criar conta
@@ -373,7 +373,7 @@ export function LoginForm() {
               <div className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-center sm:justify-start sm:text-left">
                 {essentialLegalLinks.map((item) => (
                   <Link
-                    className="font-sans text-[10px] font-bold uppercase tracking-[0.14em] text-bark/62 underline-offset-4 transition-[color] hover:text-forest hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+                    className="inline-flex min-h-6 items-center py-1 font-sans text-[10px] font-bold uppercase tracking-[0.14em] text-bark/62 underline-offset-4 transition-[color] hover:text-forest hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
                     href={item.href}
                     key={item.href}
                     rel="noreferrer"

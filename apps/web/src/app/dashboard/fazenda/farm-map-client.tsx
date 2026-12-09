@@ -268,7 +268,9 @@ export function FarmMapClient({
         </Marker>
       </MapContainer>
 
-      <style jsx global>{`
+      {/* Plain <style>: the rules are global anyway, and it does not rely on
+          styled-jsx's JSX type augmentation (missing in the Vercel build). */}
+      <style>{`
         .farm-map-tooltip {
           background: transparent;
           border: none;

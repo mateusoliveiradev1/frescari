@@ -39,14 +39,13 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 
   const categories = buildCategorySummaries(lots);
-  const categoryRegions = buildCategoryRegionSummaries(lots);
-  const productRegions = buildProductRegionSummaries(lots);
-  const regions = buildSupplierRegionSummaries(lots);
-  const title = "Catálogo Frescari | Hortifruti direto do produtor";
+  const title = "Catálogo de hortifruti direto do produtor | Frescari";
+  // Plain words, and only what the page shows now: an empty catalog must
+  // not promise lots for sale.
   const description = sanitizeText(
     lots.length > 0
-      ? `Catálogo Frescari com ${lots.length} lotes ativos em ${categories.length} categorias, ${regions.length} regiões, ${categoryRegions.length} rotas categoria-região e ${productRegions.length} rotas produto-região com oferta publicada.`
-      : "Catálogo Frescari com leitura viva da oferta local, categorias indexáveis e lotes publicados pelos produtores.",
+      ? `${lots.length} lotes de frutas, legumes e verduras publicados por produtores, em ${categories.length} categorias, com preço, data de colheita e quantidade disponível.`
+      : "Lotes de frutas, legumes e verduras publicados direto pelos produtores, com preço, data de colheita e quantidade. Veja como comprar e como vender.",
     160,
   );
   return buildSeoMetadata({
@@ -464,6 +463,81 @@ async function CatalogPageContent({ siteUrl }: { siteUrl: string }) {
             ) : null}
           </section>
         ) : null}
+
+        <section
+          aria-labelledby="como-funciona-catalogo"
+          className="grid gap-8 rounded-[28px] border border-soil/10 bg-white p-6 shadow-sm sm:p-8 lg:grid-cols-[1fr_1fr]"
+        >
+          <div className="space-y-4">
+            <h2
+              id="como-funciona-catalogo"
+              className="font-display text-3xl font-black tracking-[-0.04em] text-soil"
+            >
+              Como funciona o catálogo
+            </h2>
+            <p className="font-sans text-sm leading-7 text-bark">
+              Cada lote é publicado pelo próprio produtor e mostra quem produz,
+              o preço, a unidade de venda (quilo, caixa ou unidade), a
+              quantidade disponível e a data de colheita. Lotes nas últimas 24
+              horas de validade ficam 40% mais baratos automaticamente.
+            </p>
+            <p className="font-sans text-sm leading-7 text-bark">
+              O frete é calculado pelo seu endereço antes de pagar, e você
+              escolhe o dia e o período de entrega entre os que o produtor
+              atende. Em itens vendidos por quilo, só o peso real informado pelo
+              produtor é cobrado.
+            </p>
+          </div>
+          <div className="space-y-4">
+            <h3 className="font-display text-xl font-bold text-soil">
+              Para comprar e para vender
+            </h3>
+            <ul className="space-y-3 font-sans text-sm leading-7 text-bark">
+              <li>
+                <strong className="text-soil">Restaurantes e mercados:</strong>{" "}
+                cadastro grátis, sem mensalidade. Você paga só os produtos e o
+                frete.{" "}
+                <Link
+                  className="font-semibold text-forest hover:underline"
+                  href="/para-restaurantes"
+                >
+                  Veja como comprar
+                </Link>
+                .
+              </li>
+              <li>
+                <strong className="text-soil">Produtores:</strong> sem
+                mensalidade, 10% sobre os produtos só quando vende, e o frete é
+                todo seu.{" "}
+                <Link
+                  className="font-semibold text-forest hover:underline"
+                  href="/para-produtores"
+                >
+                  Veja como vender
+                </Link>
+                .
+              </li>
+              <li>
+                <strong className="text-soil">Antes de comprar:</strong> faça as
+                contas com a{" "}
+                <Link
+                  className="font-semibold text-forest hover:underline"
+                  href="/ferramentas/calculadora-margem-hortifruti"
+                >
+                  calculadora de margem
+                </Link>{" "}
+                e o{" "}
+                <Link
+                  className="font-semibold text-forest hover:underline"
+                  href="/ferramentas/simulador-desperdicio"
+                >
+                  simulador de desperdício
+                </Link>
+                .
+              </li>
+            </ul>
+          </div>
+        </section>
       </main>
     </div>
   );

@@ -56,6 +56,9 @@ const nextConfig: NextConfig = {
     "drizzle-orm",
   ],
   images: {
+    // Optimized images were served with max-age=0; a week is safe for the
+    // brand files and for uploaded lot photos, whose URLs change per upload.
+    minimumCacheTTL: 604800,
     remotePatterns: [
       { protocol: "https", hostname: "**.ufs.sh", port: "", pathname: "/**" },
       { protocol: "https", hostname: "utfs.io", port: "", pathname: "/**" },
@@ -67,11 +70,31 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/marketplace",
+        destination: "/termos-comerciais",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
         source: "/(.*)",
         headers: securityHeaders,
+      },
+      {
+        // Unhashed file names: cache for a day, then revalidate in the
+        // background, so a new logo still shows up within a day.
+        source: "/brand/:file*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
       },
     ];
   },

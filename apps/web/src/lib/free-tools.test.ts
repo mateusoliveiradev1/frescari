@@ -7,6 +7,35 @@ import {
   simulateWaste,
 } from "./free-tools";
 
+// The tool pages' "Resposta rápida" blocks quote these exact numbers.
+// If a formula changes, update the copy in both page.tsx files too.
+test("worked examples quoted on the tool pages", () => {
+  assert.deepEqual(
+    calculateSellingPrice({
+      purchaseCost: 10,
+      lossPercent: 10,
+      extraCostPerUnit: 0,
+      marginPercent: 30,
+    }),
+    {
+      effectiveCost: 11.11,
+      sellingPrice: 15.87,
+      profitPerUnit: 4.76,
+      markupPercent: 58.7,
+    },
+  );
+
+  const waste = simulateWaste({
+    weeklyPurchases: 3000,
+    lossPercent: 12,
+    targetLossPercent: 5,
+  });
+  assert.equal(waste?.weeklyLoss, 360);
+  assert.equal(waste?.monthlyLoss, 1560);
+  assert.equal(waste?.yearlyLoss, 18720);
+  assert.equal(waste?.yearlySavingsAtTarget, 10920);
+});
+
 test("Brazilian number input", () => {
   assert.equal(parseBrazilianNumber("12,50"), 12.5);
   assert.equal(parseBrazilianNumber("R$ 1.234,56"), 1234.56);

@@ -18,12 +18,15 @@ export function ToolHero({
     <section className="border-b border-soil/8 bg-sage/30">
       <div className="mx-auto flex max-w-[1100px] flex-col gap-6 px-6 py-14 lg:px-12 lg:py-20">
         <nav aria-label="Trilha" className="text-xs font-semibold text-bark">
-          <Link className="hover:text-forest hover:underline" href="/">
+          <Link
+            className="inline-flex min-h-6 items-center py-1 hover:text-forest hover:underline"
+            href="/"
+          >
             Início
           </Link>
           {" / "}
           <Link
-            className="hover:text-forest hover:underline"
+            className="inline-flex min-h-6 items-center py-1 hover:text-forest hover:underline"
             href="/ferramentas"
           >
             Ferramentas

@@ -84,12 +84,12 @@ function resolveLegalContent(value: string): string {
   return (
     value
       .replaceAll(
-        "Para exercicio de direitos ou dúvidas sobre privacidade, o titular pode entrar em contato com o encarregado de dados (DPO) pelo endeco de e-mail: [EMAIL DE PRIVACIDADE].",
-        `Para exercicio de direitos ou dúvidas sobre privacidade, o titular pode entrar em contato pelo canal de privacidade da Frescari: ${LEGAL_PRIVACY_EMAIL}.`,
+        "Para exercício de direitos ou dúvidas sobre privacidade, o titular pode entrar em contato com o encarregado de dados (DPO) pelo endeco de e-mail: [EMAIL DE PRIVACIDADE].",
+        `Para exercício de direitos ou dúvidas sobre privacidade, o titular pode entrar em contato pelo canal de privacidade da Frescari: ${LEGAL_PRIVACY_EMAIL}.`,
       )
       .replaceAll(
-        "Solicitações relacionadas ao exercicio de direitos, dúvidas sobre tratamento e reclamações de privacidade devem ser encaminhadas ao encarregado de dados da Frescari pelo e-mail: [EMAIL DE PRIVACIDADE]. A Frescari se compromete a responder dentro do prazo razoável exigido pela LGPD.",
-        `Solicitações relacionadas ao exercicio de direitos, dúvidas sobre tratamento e reclamações de privacidade devem ser encaminhadas ao canal de privacidade da Frescari: ${LEGAL_PRIVACY_EMAIL}. A Frescari se compromete a responder dentro de prazo razoável, observado o regime aplicável da LGPD.`,
+        "Solicitações relacionadas ao exercício de direitos, dúvidas sobre tratamento e reclamações de privacidade devem ser encaminhadas ao encarregado de dados da Frescari pelo e-mail: [EMAIL DE PRIVACIDADE]. A Frescari se compromete a responder dentro do prazo razoável exigido pela LGPD.",
+        `Solicitações relacionadas ao exercício de direitos, dúvidas sobre tratamento e reclamações de privacidade devem ser encaminhadas ao canal de privacidade da Frescari: ${LEGAL_PRIVACY_EMAIL}. A Frescari se compromete a responder dentro de prazo razoável, observado o regime aplicável da LGPD.`,
       )
       .replaceAll(
         "Fica eleito o foro da comarca de [CIDADE/UF] como competente para dirimir eventuais controversias oriundas deste instrumento, sem prejuizo da competência de foro especial prevista em lei para consumidores.",
@@ -166,8 +166,8 @@ const legalDocuments = {
       {
         title: "1. Identificação da plataforma",
         paragraphs: [
-          "A plataforma Frescari e operada por [RAZÃO SOCIAL], inscrita no CNPJ sob o número [XX.XXX.XXX/XXXX-XX], com sede em [ENDEREÇO COMPLETO, CIDADE/UF] (doravante 'Frescari').",
-          "Para dúvidas, suporte ou exercicio de direitos, o usuário pode entrar em contato pelo canal oficial de atendimento: [EMAIL DE SUPORTE].",
+          "A plataforma Frescari é operada por [RAZÃO SOCIAL], inscrita no CNPJ sob o número [XX.XXX.XXX/XXXX-XX], com sede em [ENDEREÇO COMPLETO, CIDADE/UF] (doravante 'Frescari').",
+          "Para dúvidas, suporte ou exercício de direitos, o usuário pode entrar em contato pelo canal oficial de atendimento: [EMAIL DE SUPORTE].",
         ],
       },
       {
@@ -192,7 +192,7 @@ const legalDocuments = {
         title: "4. Regras de conduta",
         paragraphs: [
           "E vedado usar a plataforma para fraudar operações, manipular preços, burlar controles de acesso, publicar conteúdo enganoso ou praticar qualquer conduta contraria a lei, a boa-fe ou as políticas da Frescari.",
-          "Também e vedado tentar explorar falhas tecnicas, automatizar acessos não autorizados, utilizar dados de terceiros sem base legal ou praticar condutas que comprometam a confianca da Frescari.",
+          "Também é vedado tentar explorar falhas técnicas, automatizar acessos não autorizados, utilizar dados de terceiros sem base legal ou praticar condutas que comprometam a confianca da Frescari.",
         ],
       },
       {
@@ -205,21 +205,21 @@ const legalDocuments = {
       {
         title: "6. Disponibilidade e alterações",
         paragraphs: [
-          "A Frescari poderá evoluir, ajustar, restringir ou descontinuar funcionalidades para fins de segurança, adequação regulatoria, manutenção técnica ou melhoria de produto.",
+          "A Frescari poderá evoluir, ajustar, restringir ou descontinuar funcionalidades para fins de segurança, adequação regulatória, manutenção técnica ou melhoria de produto.",
           "Quando houver alterações materiais nestes Termos, a plataforma poderá exigir novo aceite antes da continuidade da operação.",
         ],
       },
       {
         title: "7. Suspensão, limitação e encerramento",
         paragraphs: [
-          "A Frescari poderá limitar funcionalidades, bloquear acessos, suspender contas ou encerrar relações de uso quando houver descumprimento contratual, risco de fraude, exigência regulatoria, disputa operacional relevante ou uso indevido da plataforma.",
+          "A Frescari poderá limitar funcionalidades, bloquear acessos, suspender contas ou encerrar relações de uso quando houver descumprimento contratual, risco de fraude, exigência regulatória, disputa operacional relevante ou uso indevido da plataforma.",
           "Sempre que possível e compatível com a segurança do sistema, a plataforma apresentara comunicação do motivo e orientação sobre eventual regularização.",
         ],
       },
       {
         title: "8. Responsabilidade geral",
         paragraphs: [
-          "A Frescari envidara esforcos tecnicos e operacionais razoáveis para manter a plataforma disponível, segura e funcional, sem assumir garantia absoluta de funcionamento ininterrupto ou livre de erros.",
+          "A Frescari envidara esforcos técnicos e operacionais razoáveis para manter a plataforma disponível, segura e funcional, sem assumir garantia absoluta de funcionamento ininterrupto ou livre de erros.",
           "Cada usuário responde pelas informações que fornece, pelas obrigações legais e tributarias que lhe cabem e pela regularidade da própria atuação dentro da Frescari.",
         ],
       },
@@ -256,7 +256,7 @@ const legalDocuments = {
         title: "1. Controlador de dados",
         paragraphs: [
           "O controlador responsável pelo tratamento dos dados pessoais coletados por esta plataforma e [RAZÃO SOCIAL], inscrita no CNPJ sob o número [XX.XXX.XXX/XXXX-XX], com sede em [ENDEREÇO COMPLETO, CIDADE/UF] (doravante 'Frescari').",
-          "Para exercicio de direitos ou dúvidas sobre privacidade, o titular pode entrar em contato com o encarregado de dados (DPO) pelo endeco de e-mail: [EMAIL DE PRIVACIDADE].",
+          "Para exercício de direitos ou dúvidas sobre privacidade, o titular pode entrar em contato com o encarregado de dados (DPO) pelo endeco de e-mail: [EMAIL DE PRIVACIDADE].",
         ],
       },
       {
@@ -269,13 +269,13 @@ const legalDocuments = {
       {
         title: "3. Finalidades e bases legais (LGPD)",
         paragraphs: [
-          "Os dados pessoais são tratados para finalidades especificas, cada uma amparada por uma base legal prevista na Lei Geral de Proteção de Dados (Lei no 13.709/2018):",
+          "Os dados pessoais são tratados para finalidades específicas, cada uma amparada por uma base legal prevista na Lei Geral de Proteção de Dados (Lei no 13.709/2018):",
         ],
         bullets: [
           "Criação e manutenção de conta, autenticação e acesso ao serviço: execução de contrato (Art. 7o, V).",
           "Processamento de pagamentos e repasses ao produtor: execução de contrato e cumprimento de obrigação legal (Art. 7o, V e II).",
           "Prevenção a fraude, segurança da informação e integridade da operação Frescari: legítimo interesse (Art. 7o, IX).",
-          "Cumprimento de obrigações regulatorias, fiscais e de prevenção a lavagem de dinheiro: obrigação legal (Art. 7o, II).",
+          "Cumprimento de obrigações regulatórias, fiscais e de prevenção a lavagem de dinheiro: obrigação legal (Art. 7o, II).",
           "Comunicações transacionais (confirmação de pedido, atualização de status): execução de contrato (Art. 7o, V).",
           "Aperfeicoamento do serviço e análise de uso anonimizado: legítimo interesse (Art. 7o, IX), com respeito ao direito de oposição.",
         ],
@@ -284,7 +284,7 @@ const legalDocuments = {
         title: "4. Compartilhamento e transferência internacional",
         paragraphs: [
           "A Frescari poderá compartilhar dados com operadores e parceiros estritamente necessários para a prestação do serviço, incluindo provedores de autenticação, infraestrutura em nuvem, armazenamento de arquivos e processamento financeiro.",
-          "Para viabilizar pagamentos e repasses, dados necessários a verificação financeira e validações regulatorias são compartilhados com a Stripe, Inc. (Estados Unidos). Esse compartilhamento constitui transferência internacional de dados pessoais, realizada com base nas garantias adequadas aplicáveis nos termos da LGPD e das regulamentações da ANPD.",
+          "Para viabilizar pagamentos e repasses, dados necessários a verificação financeira e validações regulatórias são compartilhados com a Stripe, Inc. (Estados Unidos). Esse compartilhamento constitui transferência internacional de dados pessoais, realizada com base nas garantias adequadas aplicáveis nos termos da LGPD e das regulamentações da ANPD.",
         ],
         bullets: [
           "O compartilhamento observa os principios de necessidade, adequação e minimização.",
@@ -295,7 +295,7 @@ const legalDocuments = {
         title: "5. Retenção e segurança",
         paragraphs: [
           "Os dados serão conservados pelo prazo necessário para cumprir as finalidades de tratamento e, após o encerramento da relação contratual, pelo prazo prescricional aplicável, que pode chegar a 5 (cinco) anos nos termos do artigo 206 do Código Civil, salvo prazo maior exigido por lei especifica.",
-          "A Frescari adota medidas tecnicas e organizacionais razoáveis para proteger dados pessoais contra acesso não autorizado, alteração indevida, perda, vazamento e uso abusivo, incluindo criptografia em trânsito, autenticação segura e controles de acesso por função.",
+          "A Frescari adota medidas técnicas e organizacionais razoáveis para proteger dados pessoais contra acesso não autorizado, alteração indevida, perda, vazamento e uso abusivo, incluindo criptografia em trânsito, autenticação segura e controles de acesso por função.",
         ],
       },
       {
@@ -314,17 +314,17 @@ const legalDocuments = {
         ],
       },
       {
-        title: "7. Contato, DPO e autoridade regulatoria",
+        title: "7. Contato, DPO e autoridade regulatória",
         paragraphs: [
-          "Solicitações relacionadas ao exercicio de direitos, dúvidas sobre tratamento e reclamações de privacidade devem ser encaminhadas ao encarregado de dados da Frescari pelo e-mail: [EMAIL DE PRIVACIDADE]. A Frescari se compromete a responder dentro do prazo razoável exigido pela LGPD.",
+          "Solicitações relacionadas ao exercício de direitos, dúvidas sobre tratamento e reclamações de privacidade devem ser encaminhadas ao encarregado de dados da Frescari pelo e-mail: [EMAIL DE PRIVACIDADE]. A Frescari se compromete a responder dentro do prazo razoável exigido pela LGPD.",
           "Caso o titular considere que seus direitos não foram adequadamente atendidos, pode apresentar reclamação perante a Autoridade Nacional de Proteção de Dados (ANPD), conforme previsto no artigo 18, paragrafo 1o da LGPD.",
         ],
       },
       {
         title: "8. Atualizações e lei aplicável",
         paragraphs: [
-          "Este Aviso poderá ser atualizado para refletir evoluções regulatorias, tecnicas ou operacionais. Mudancas materiais serão destacadas com antecedência razoável e, quando exigirem novo consentimento, serão apresentadas ao titular antes da continuidade do tratamento.",
-          "Este Aviso e regido pela Lei Geral de Proteção de Dados (Lei no 13.709/2018) e pela legislação brasileira aplicável. O foro competente para eventuais controversias e o da comarca de [CIDADE/UF].",
+          "Este Aviso poderá ser atualizado para refletir evoluções regulatórias, técnicas ou operacionais. Mudancas materiais serão destacadas com antecedência razoável e, quando exigirem novo consentimento, serão apresentadas ao titular antes da continuidade do tratamento.",
+          "Este Aviso é regido pela Lei Geral de Proteção de Dados (Lei no 13.709/2018) e pela legislação brasileira aplicável. O foro competente para eventuais controversias e o da comarca de [CIDADE/UF].",
         ],
       },
     ],
@@ -334,7 +334,7 @@ const legalDocuments = {
     title: "Termos Comerciais",
     eyebrow: "Regras da operação comercial",
     description:
-      "Regras especificas para compradores, produtores e operação comercial dentro da Frescari.",
+      "Papéis das partes, frete, produtos proibidos e prazo de resposta a disputas na operação comercial entre produtores e compradores.",
     summary:
       "Estes Termos Comerciais regulam a utilização comercial da Frescari, definindo papeis, responsabilidades, limites operacionais e regras de publicação, negociação e execução das operações.",
     status: "Versão final — V2",
@@ -345,36 +345,36 @@ const legalDocuments = {
       {
         title: "1. Identificação e escopo",
         paragraphs: [
-          "O ambiente comercial Frescari e operado por [RAZÃO SOCIAL], CNPJ [XX.XXX.XXX/XXXX-XX], com sede em [ENDEREÇO COMPLETO, CIDADE/UF].",
+          "O ambiente comercial Frescari é operado por [RAZÃO SOCIAL], CNPJ [XX.XXX.XXX/XXXX-XX], com sede em [ENDEREÇO COMPLETO, CIDADE/UF].",
           "Estes Termos Comerciais regulam especificamente as relações entre produtores e compradores intermediadas pela Frescari, complementando os Termos de Uso gerais.",
         ],
       },
       {
         title: "2. Papeis das partes",
         paragraphs: [
-          "A Frescari disponibiliza a infraestrutura comercial e não substitui a responsabilidade legal, comercial, tributaria e operacional das partes pelos atos que lhes competem.",
-          "O produtor e responsável pela regularidade do cadastro, pela legitimidade da oferta, pela veracidade das informações do item e pela capacidade de cumprir a operação. O comprador responde pela veracidade das informações de compra, pagamento e recebimento.",
+          "A Frescari disponibiliza a infraestrutura comercial e não substitui a responsabilidade legal, comercial, tributária e operacional das partes pelos atos que lhes competem.",
+          "O produtor é responsável pela regularidade do cadastro, pela legitimidade da oferta, pela veracidade das informações do item e pela capacidade de cumprir a operação. O comprador responde pela veracidade das informações de compra, pagamento e recebimento.",
           "A separação, o transporte e a entrega dos pedidos são de responsabilidade do produtor, que define as condições de frete da sua operação, como taxa base, valor por quilometro, raio máximo de entrega e pedido mínimo. A Frescari calcula o frete a partir dessas condições e intermedia o pagamento, mas não presta serviço de transporte.",
         ],
       },
       {
         title: "3. Ofertas, publicação e disponibilidade",
         paragraphs: [
-          "A publicação de itens depende do atendimento aos requisitos tecnicos, cadastrais e financeiros definidos pela plataforma. A Frescari poderá restringir publicações quando houver pendências cadastrais, financeiras, documentais ou de segurança.",
+          "A publicação de itens depende do atendimento aos requisitos técnicos, cadastrais e financeiros definidos pela plataforma. A Frescari poderá restringir publicações quando houver pendências cadastrais, financeiras, documentais ou de segurança.",
           "Informações de produto, lote, disponibilidade, origem, peso, unidade de venda e prazo estimado devem ser mantidas atualizadas pelo produtor nos termos operacionais da plataforma.",
         ],
       },
       {
         title: "4. Produtos proibidos ou condicionados",
         paragraphs: [
-          "Não e permitido utilizar a Frescari para anunciar, negociar ou circular itens vedados por lei, produtos sem regularidade mínima exigível, mercadorias de origem ilicita ou itens em desacordo com as políticas de segurança e qualidade da plataforma.",
-          "São exemplos de produtos proibidos ou condicionados: alimentos sem registro sanitario aplicável, produtos de origem animal sem inspeção competente (SIF/SIE/SIM), agrotoxicos não registrados, embalagens irregulares e qualquer item cuja comercialização requeira licenca não apresentada pelo produtor.",
+          "Não é permitido utilizar a Frescari para anunciar, negociar ou circular itens vedados por lei, produtos sem regularidade mínima exigível, mercadorias de origem ilicita ou itens em desacordo com as políticas de segurança e qualidade da plataforma.",
+          "São exemplos de produtos proibidos ou condicionados: alimentos sem registro sanitário aplicável, produtos de origem animal sem inspeção competente (SIF/SIE/SIM), agrotóxicos não registrados, embalagens irregulares e qualquer item cuja comercialização requeira licença não apresentada pelo produtor.",
         ],
       },
       {
         title: "5. Disputas, cancelamentos e medidas de controle",
         paragraphs: [
-          "Conflitos relacionados a pedido, divergência de informações, indisponibilidade, atraso relevante, suspeita de fraude, chargeback ou descumprimento contratual poderão levar a bloqueio preventivo de funcionalidades, retenção temporaria de valores e abertura de análise interna. A Frescari buscara responder a disputas em até 10 (dez) dias úteis contados da abertura formal da ocorrência.",
+          "Conflitos relacionados a pedido, divergência de informações, indisponibilidade, atraso relevante, suspeita de fraude, chargeback ou descumprimento contratual poderão levar a bloqueio preventivo de funcionalidades, retenção temporária de valores e abertura de análise interna. A Frescari buscará responder a disputas em até 10 (dez) dias úteis contados da abertura formal da ocorrência.",
           "A Frescari poderá solicitar documentos, comprovações e registros adicionais para apuração, conciliação e resolução de disputas entre as partes.",
         ],
       },
@@ -399,9 +399,9 @@ const legalDocuments = {
     title: "Política de Pagamentos, Comissões e Repasses",
     eyebrow: "Financeiro Frescari",
     description:
-      "Como pagamentos, comissões, repasses, cancelamentos, estornos e chargebacks devem funcionar na Frescari.",
+      "Comissão de 10% sobre os produtos, sem cobrança sobre o frete: veja como funcionam pagamentos, repasses ao produtor, estornos e chargebacks.",
     summary:
-      "Esta política define a logica financeira da plataforma, incluindo intermediação de pagamentos, cobrança de comissão, repasse ao produtor e tratamento de eventos financeiros excepcionais.",
+      "Esta política define a lógica financeira da plataforma, incluindo intermediação de pagamentos, cobrança de comissão, repasse ao produtor e tratamento de eventos financeiros excepcionais.",
     status: "Versão final — V2",
     effectiveDate: "2 de abril de 2026",
     updatedAt: "2 de abril de 2026",
@@ -410,34 +410,34 @@ const legalDocuments = {
       {
         title: "1. Identificação",
         paragraphs: [
-          "Esta Política e publicada por [RAZÃO SOCIAL], CNPJ [XX.XXX.XXX/XXXX-XX], operadora da plataforma Frescari, com sede em [ENDEREÇO COMPLETO, CIDADE/UF].",
+          "Esta Política é publicada por [RAZÃO SOCIAL], CNPJ [XX.XXX.XXX/XXXX-XX], operadora da plataforma Frescari, com sede em [ENDEREÇO COMPLETO, CIDADE/UF].",
         ],
       },
       {
         title: "2. Intermediação financeira",
         paragraphs: [
-          "Os pagamentos realizados na Frescari são processados por parceiro financeiro habilitado pela plataforma, conforme o fluxo técnico e regulatorio aplicável.",
+          "Os pagamentos realizados na Frescari são processados por parceiro financeiro habilitado pela plataforma, conforme o fluxo técnico e regulatório aplicável.",
           "Para produtores, o recebimento depende da criação e manutenção regular da conta de recebimento, da verificação financeira e do atendimento aos requisitos do parceiro de pagamento.",
         ],
       },
       {
         title: "3. Comissão da plataforma",
         paragraphs: [
-          "A Frescari cobra uma comissão de 10% (dez por cento) sobre o valor dos produtos de cada pedido intermediado pela plataforma. A comissão não incide sobre o frete: o valor do frete e repassado integralmente ao produtor responsável pela entrega.",
-          "A comissão e separada automaticamente no momento em que o pagamento do pedido e confirmado. Taxas adicionais do parceiro financeiro, instituição financeira, adquirente, bandeira, banco ou meio de pagamento podem ser descontadas conforme os termos aplicáveis e serão comunicadas ao produtor na área do produtor ou por comunicado específico.",
+          "A Frescari cobra uma comissão de 10% (dez por cento) sobre o valor dos produtos de cada pedido intermediado pela plataforma. A comissão não incide sobre o frete: o valor do frete é repassado integralmente ao produtor responsável pela entrega.",
+          "A comissão é separada automaticamente no momento em que o pagamento do pedido é confirmado. Taxas adicionais do parceiro financeiro, instituição financeira, adquirente, bandeira, banco ou meio de pagamento podem ser descontadas conforme os termos aplicáveis e serão comunicadas ao produtor na área do produtor ou por comunicado específico.",
         ],
       },
       {
         title: "4. Repasse ao produtor",
         paragraphs: [
-          "Quando o pagamento do pedido e confirmado, o valor do produtor (o valor dos produtos menos a comissão, mais o frete) e transferido automaticamente para a conta de recebimento do produtor no parceiro financeiro. Em pedidos com itens vendidos por peso, a transferência ocorre quando o produtor informa o peso final e o pagamento e capturado pelo valor real. O depósito na conta bancaria do produtor segue o calendario de repasses do parceiro financeiro.",
-          "A Frescari poderá reter temporariamente valores quando houver necessidade de conciliação, investigação de fraude, contestação de pagamento, determinação regulatoria ou descumprimento material das políticas da plataforma.",
+          "Quando o pagamento do pedido é confirmado, o valor do produtor (o valor dos produtos menos a comissão, mais o frete) e transferido automaticamente para a conta de recebimento do produtor no parceiro financeiro. Em pedidos com itens vendidos por peso, a transferência ocorre quando o produtor informa o peso final e o pagamento é capturado pelo valor real. O depósito na conta bancaria do produtor segue o calendario de repasses do parceiro financeiro.",
+          "A Frescari poderá reter temporariamente valores quando houver necessidade de conciliação, investigação de fraude, contestação de pagamento, determinação regulatória ou descumprimento material das políticas da plataforma.",
         ],
       },
       {
         title: "5. Cancelamentos, estornos e chargebacks",
         paragraphs: [
-          "Quando um pedido e cancelado com estorno ao comprador, o valor transferido ao produtor e a comissão da plataforma são revertidos junto com o estorno, inclusive por debito no saldo da conta de recebimento do produtor quando o valor já tiver sido transferido. Operações objeto de chargeback poderão gerar compensações, ajustes ou debitamentos conforme o caso concreto e a responsabilidade identificada.",
+          "Quando um pedido é cancelado com estorno ao comprador, o valor transferido ao produtor e a comissão da plataforma são revertidos junto com o estorno, inclusive por débito no saldo da conta de recebimento do produtor quando o valor já tiver sido transferido. Operações objeto de chargeback poderão gerar compensações, ajustes ou debitamentos conforme o caso concreto e a responsabilidade identificada.",
           "A plataforma poderá priorizar a preservação da integridade financeira da Frescari, inclusive com bloqueio temporario de saque, ajuste de saldo ou exigência de informações adicionais.",
         ],
       },
@@ -445,13 +445,13 @@ const legalDocuments = {
         title: "6. Limitações de operação financeira",
         paragraphs: [
           "A Frescari não garante liberação imediata de valores nem continuidade irrestrita de recebimentos quando o produtor estiver em estado de pendência cadastral, verificação, risco elevado, inconsistências documentais ou restrições impostas pelo parceiro financeiro.",
-          "A conta so deve ser tratada como apta para receber quando o parceiro financeiro confirmar a habilitação efetiva de cobrança e repasse.",
+          "A conta só deve ser tratada como apta para receber quando o parceiro financeiro confirmar a habilitação efetiva de cobrança e repasse.",
         ],
       },
       {
         title: "7. Lei aplicável e foro",
         paragraphs: [
-          "Esta Política e regida pela legislação brasileira, incluindo o Código de Defesa do Consumidor, a Lei de Meios de Pagamento e normas do Banco Central quando aplicáveis.",
+          "Esta Política é regida pela legislação brasileira, incluindo o Código de Defesa do Consumidor, a Lei de Meios de Pagamento e normas do Banco Central quando aplicáveis.",
           "Fica eleito o foro da comarca de [CIDADE/UF] para dirimir eventuais controversias, sem prejuizo do foro especial do consumidor.",
         ],
       },
@@ -462,9 +462,9 @@ const legalDocuments = {
     title: "Política de Cancelamento, Estorno e Chargeback",
     eyebrow: "Exceções financeiras e operacionais",
     description:
-      "Regras de tratamento para cancelamentos, estornos, contestações e chargebacks dentro da operação Frescari.",
+      "Quando o pedido pode ser cancelado, como funciona o estorno e como a Frescari trata chargebacks e o direito de arrependimento.",
     summary:
-      "Esta política organiza os criterios mínimos para cancelamento de operações, estorno de valores, tratamento de chargebacks e medidas preventivas de integridade financeira na Frescari.",
+      "Esta política organiza os critérios mínimos para cancelamento de operações, estorno de valores, tratamento de chargebacks e medidas preventivas de integridade financeira na Frescari.",
     status: "Versão final — V2",
     effectiveDate: "2 de abril de 2026",
     updatedAt: "2 de abril de 2026",
@@ -473,7 +473,7 @@ const legalDocuments = {
       {
         title: "1. Identificação e escopo",
         paragraphs: [
-          "Esta Política e publicada por [RAZÃO SOCIAL], CNPJ [XX.XXX.XXX/XXXX-XX], operadora da plataforma Frescari, com sede em [ENDEREÇO COMPLETO, CIDADE/UF].",
+          "Esta Política é publicada por [RAZÃO SOCIAL], CNPJ [XX.XXX.XXX/XXXX-XX], operadora da plataforma Frescari, com sede em [ENDEREÇO COMPLETO, CIDADE/UF].",
           "Este documento complementa os Termos Comerciais e a Política de Pagamentos, Comissões e Repasses, detalhando como a Frescari trata eventos de cancelamento, estorno, contestação e chargeback.",
         ],
       },
@@ -481,18 +481,18 @@ const legalDocuments = {
         title: "2. Cancelamentos de operação",
         paragraphs: [
           "Pedidos poderão ser cancelados quando houver indisponibilidade material do item, divergência relevante de informações, falha de pagamento, suspeita de fraude, impossibilidade operacional comprovada ou acordo válido entre as partes.",
-          "A Frescari poderá suspender temporariamente a continuidade do pedido enquanto apura documentos, histórico de comunicação, comprovações logisticas e demais evidências necessarias para decidir sobre a manutenção ou cancelamento da operação.",
+          "A Frescari poderá suspender temporariamente a continuidade do pedido enquanto apura documentos, histórico de comunicação, comprovações logísticas e demais evidências necessarias para decidir sobre a manutenção ou cancelamento da operação.",
         ],
         bullets: [
           "Cancelamentos antes da confirmação financeira podem resultar apenas em encerramento do pedido sem repasse.",
-          "Cancelamentos após confirmação financeira poderão exigir estorno, ajuste de saldo, retenção temporaria ou compensação posterior.",
+          "Cancelamentos após confirmação financeira poderão exigir estorno, ajuste de saldo, retenção temporária ou compensação posterior.",
         ],
       },
       {
         title: "3. Direito de arrependimento e devolução",
         paragraphs: [
           "O consumidor tem direito ao arrependimento em até 7 (sete) dias corridos do recebimento do produto, conforme o artigo 49 do Código de Defesa do Consumidor e o artigo 5o do Decreto no 7.962/2013. Nesse caso, o reembolso integral será processado, descontadas eventuais taxas irrecuperáveis do parceiro financeiro.",
-          "Para alimentos e produtos perecíveis, o exercicio do direito de arrependimento esta sujeito ao estado de conservação do produto no momento da devolução e as restrições sanitarias e logisticas aplicáveis.",
+          "Para alimentos e produtos perecíveis, o exercício do direito de arrependimento está sujeito ao estado de conservação do produto no momento da devolução e as restrições sanitárias e logísticas aplicáveis.",
         ],
       },
       {
@@ -505,7 +505,7 @@ const legalDocuments = {
       {
         title: "5. Chargebacks e contestações",
         paragraphs: [
-          "Chargebacks, contestações bancarias ou disputas abertas junto ao parceiro financeiro poderão levar a bloqueio preventivo de repasses, reserva de saldo, solicitação de documentos e restrição temporaria de funcionalidades da conta envolvida.",
+          "Chargebacks, contestações bancarias ou disputas abertas junto ao parceiro financeiro poderão levar a bloqueio preventivo de repasses, reserva de saldo, solicitação de documentos e restrição temporária de funcionalidades da conta envolvida.",
           "A Frescari poderá consolidar comprovantes, histórico transacional, registros de entrega e evidências operacionais para subsidiar a defesa da transação ou reconhecer a necessidade de ajuste financeiro.",
         ],
       },
@@ -513,7 +513,7 @@ const legalDocuments = {
         title: "6. Medidas de integridade financeira",
         paragraphs: [
           "Sempre que houver risco razoável de perda, fraude, reincidência ou inconsistências materiais, a plataforma poderá reter valores, interromper novos recebimentos, exigir regularização documental ou limitar saques e repasses até a conclusão da análise.",
-          "Essas medidas poderão ser adotadas mesmo antes da definição final da disputa quando forem necessarias para proteger compradores, produtores, a própria operação da Frescari e o equilibrio financeiro da plataforma.",
+          "Essas medidas poderão ser adotadas mesmo antes da definição final da disputa quando forem necessarias para proteger compradores, produtores, a própria operação da Frescari e o equilíbrio financeiro da plataforma.",
         ],
       },
       {
@@ -526,7 +526,7 @@ const legalDocuments = {
       {
         title: "8. Lei aplicável e foro",
         paragraphs: [
-          "Esta Política e regida pela legislação brasileira, em especial pelo Código de Defesa do Consumidor (Lei no 8.078/1990) e pelo Decreto no 7.962/2013.",
+          "Esta Política é regida pela legislação brasileira, em especial pelo Código de Defesa do Consumidor (Lei no 8.078/1990) e pelo Decreto no 7.962/2013.",
           "Fica eleito o foro da comarca de [CIDADE/UF] para dirimir eventuais controversias, sem prejuizo do foro especial do consumidor.",
         ],
       },
@@ -548,13 +548,13 @@ const legalDocuments = {
       {
         title: "1. Identificação",
         paragraphs: [
-          "Esta Política de Cookies e publicada por [RAZÃO SOCIAL], CNPJ [XX.XXX.XXX/XXXX-XX], operadora da plataforma Frescari, com sede em [ENDEREÇO COMPLETO, CIDADE/UF].",
+          "Esta Política de Cookies é publicada por [RAZÃO SOCIAL], CNPJ [XX.XXX.XXX/XXXX-XX], operadora da plataforma Frescari, com sede em [ENDEREÇO COMPLETO, CIDADE/UF].",
         ],
       },
       {
         title: "2. O que são cookies",
         paragraphs: [
-          "Cookies são pequenos arquivos ou identificadores associados ao navegador para viabilizar funcionalidades tecnicas, lembrar estados de navegação e reforcar controles de segurança.",
+          "Cookies são pequenos arquivos ou identificadores associados ao navegador para viabilizar funcionalidades técnicas, lembrar estados de navegação e reforcar controles de segurança.",
           "No contexto atual da Frescari, eles são usados de forma restrita para manter a experiência autenticada e proteger fluxos sensíveis do produto.",
         ],
       },
@@ -566,14 +566,14 @@ const legalDocuments = {
         ],
         bullets: [
           "Cookies de sessão e autenticação para manter o usuário conectado (HttpOnly, Secure, SameSite=Lax).",
-          "Cookies tecnicos para continuidade do login e encerramento seguro da sessão.",
+          "Cookies técnicos para continuidade do login e encerramento seguro da sessão.",
           "Cookies relacionados a segurança operacional do fluxo autenticado, quando aplicável.",
         ],
       },
       {
         title: "4. Base legal para uso de cookies essenciais",
         paragraphs: [
-          "O uso de cookies estritamente necessários não requer consentimento previo, pois e indispensável para a prestação do serviço solicitado pelo usuário, conforme o artigo 7o, inciso V da LGPD (execução de contrato) e as diretrizes da ANPD sobre cookies tecnicos.",
+          "O uso de cookies estritamente necessários não requer consentimento prévio, pois é indispensável para a prestação do serviço solicitado pelo usuário, conforme o artigo 7o, inciso V da LGPD (execução de contrato) e as diretrizes da ANPD sobre cookies técnicos.",
           "Sem esses cookies, funcionalidades como entrar na conta, permanecer autenticado, concluir verificações de acesso e navegar por áreas protegidas podem deixar de funcionar corretamente.",
         ],
       },
@@ -587,7 +587,7 @@ const legalDocuments = {
       {
         title: "6. Lei aplicável e foro",
         paragraphs: [
-          "Esta Política e regida pela legislação brasileira, em especial pela LGPD (Lei no 13.709/2018) e pelo Marco Civil da Internet (Lei no 12.965/2014).",
+          "Esta Política é regida pela legislação brasileira, em especial pela LGPD (Lei no 13.709/2018) e pelo Marco Civil da Internet (Lei no 12.965/2014).",
           "Fica eleito o foro da comarca de [CIDADE/UF] para dirimir eventuais controversias.",
         ],
       },
@@ -626,7 +626,11 @@ const resolvedLegalDocuments = Object.fromEntries(
 export const legalDocumentLinks = [
   { href: "/termos", label: "Termos de Uso", slug: "termos" },
   { href: "/privacidade", label: "Aviso de Privacidade", slug: "privacidade" },
-  { href: "/marketplace", label: "Termos Comerciais", slug: "marketplace" },
+  {
+    href: "/termos-comerciais",
+    label: "Termos Comerciais",
+    slug: "marketplace",
+  },
   {
     href: "/pagamentos-e-repasses",
     label: "Pagamentos, Comissões e Repasses",
@@ -654,9 +658,18 @@ export function getLegalDocumentLastModifiedIso(
   return getLegalDocument(slug).updatedAtIso;
 }
 
+// The slug is the document's stable id (stored with legal acceptances);
+// the public path can differ from it, as "marketplace" lives at
+// /termos-comerciais.
+export function getLegalDocumentPath(slug: LegalDocumentSlug): string {
+  const link = legalDocumentLinks.find((entry) => entry.slug === slug);
+
+  return link ? link.href : `/${slug}`;
+}
+
 export function getLegalDocumentJsonLd(slug: LegalDocumentSlug) {
   const document = getLegalDocument(slug);
-  const url = buildCanonicalUrl(`/${slug}`);
+  const url = buildCanonicalUrl(getLegalDocumentPath(slug));
 
   return {
     "@context": "https://schema.org",
@@ -685,7 +698,7 @@ export function createLegalMetadata(slug: LegalDocumentSlug): Metadata {
 
   return buildSeoMetadata({
     description: document.description,
-    path: `/${slug}`,
+    path: getLegalDocumentPath(slug),
     title: `${document.title} | Frescari`,
   });
 }

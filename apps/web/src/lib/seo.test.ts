@@ -1,7 +1,38 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { buildNoIndexMetadata, buildSeoMetadata, getHomeJsonLd } from "./seo";
+import {
+  buildNoIndexMetadata,
+  buildSeoMetadata,
+  getBreadcrumbJsonLd,
+  getHomeJsonLd,
+  isCompanyEmail,
+} from "./seo";
+
+test("only company-domain mailboxes count as the organization's email", () => {
+  assert.equal(isCompanyEmail("suporte@frescari.com.br"), true);
+  assert.equal(isCompanyEmail("Contato@Frescari.com"), true);
+  assert.equal(isCompanyEmail("someone@gmail.com"), false);
+  assert.equal(isCompanyEmail("frescari.com.br@gmail.com"), false);
+  assert.equal(isCompanyEmail(undefined), false);
+  assert.equal(isCompanyEmail(""), false);
+});
+
+test("getBreadcrumbJsonLd numbers items and uses absolute URLs", () => {
+  const breadcrumb = getBreadcrumbJsonLd("/ferramentas", [
+    { name: "Início", path: "/" },
+    { name: "Ferramentas", path: "/ferramentas" },
+  ]);
+
+  assert.equal(breadcrumb["@type"], "BreadcrumbList");
+  assert.deepEqual(
+    breadcrumb.itemListElement.map((item) => [item.position, item.item]),
+    [
+      [1, "http://localhost:3000/"],
+      [2, "http://localhost:3000/ferramentas"],
+    ],
+  );
+});
 
 test("buildSeoMetadata adds canonical, robots and social preview defaults", () => {
   const metadata = buildSeoMetadata({

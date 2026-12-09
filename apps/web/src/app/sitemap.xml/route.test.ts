@@ -76,9 +76,9 @@ before(() => {
       return {
         getLegalDocumentLastModifiedIso: () => "2026-04-08",
         legalDocumentLinks: [
-          { slug: "termos" },
-          { slug: "privacidade" },
-          { slug: "cookies" },
+          { href: "/termos", slug: "termos" },
+          { href: "/privacidade", slug: "privacidade" },
+          { href: "/cookies", slug: "cookies" },
         ],
       };
     }
