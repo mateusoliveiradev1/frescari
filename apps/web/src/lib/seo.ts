@@ -296,7 +296,7 @@ export function getAboutPageJsonLd(description: string) {
   };
 }
 
-// A guide written and published by Frescari itself (not by a named person).
+// A guide written by the founder and published by Frescari.
 export function getArticleJsonLd({
   dateModified,
   datePublished,
@@ -316,7 +316,7 @@ export function getArticleJsonLd({
     "@context": "https://schema.org",
     "@id": `${url}#article`,
     "@type": "Article",
-    author: ORGANIZATION_REF(),
+    author: FOUNDER_REF(),
     dateModified,
     datePublished,
     description,
@@ -335,7 +335,6 @@ export function getOrganizationJsonLd() {
     "@id": `${buildCanonicalUrl("/")}#organization`,
     "@type": "Organization",
     areaServed: "BR",
-    availableLanguage: [SITE_LANGUAGE],
     description: SITE_DEFAULT_DESCRIPTION,
     founder: FOUNDER_REF(),
     image: [buildCanonicalUrl(DEFAULT_OG_IMAGE_PATH)],
