@@ -54,6 +54,7 @@ export async function GET(): Promise<Response> {
     [`${siteUrl}/para-restaurantes`, { url: `${siteUrl}/para-restaurantes` }],
     ...[
       "/para-produtores",
+      "/sobre",
       "/ferramentas",
       "/ferramentas/calculadora-margem-hortifruti",
       "/ferramentas/simulador-desperdicio",

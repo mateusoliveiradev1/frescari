@@ -5,6 +5,7 @@ import {
   buildNoIndexMetadata,
   buildSeoMetadata,
   getBreadcrumbJsonLd,
+  getFounderJsonLd,
   getHomeJsonLd,
   isCompanyEmail,
 } from "./seo";
@@ -76,5 +77,19 @@ test("getHomeJsonLd returns organization and website entities", () => {
   assert.equal(
     organization.logo,
     "http://localhost:3000/web-app-manifest-512x512.png",
+  );
+});
+
+test("the organization's founder points at the Person on /sobre", () => {
+  const organization = getHomeJsonLd()[0] as { founder?: { "@id": string } };
+  const founder = getFounderJsonLd();
+
+  assert.equal(founder["@id"], "http://localhost:3000/sobre#founder");
+  assert.equal(organization.founder?.["@id"], founder["@id"]);
+  assert.equal(founder.name, "Mateus Oliveira");
+  assert.equal(founder.homeLocation.address.addressLocality, "Pirangi");
+  assert.equal(
+    founder.image,
+    "http://localhost:3000/sobre/mateus-oliveira.jpg",
   );
 });
