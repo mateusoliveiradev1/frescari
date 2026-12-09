@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { AnswerBlock } from "@/components/answer-block";
 import { buildFaqPageJsonLd } from "@/lib/catalog-commercial";
@@ -96,6 +97,16 @@ export default function MarginCalculatorPage() {
           <p>
             A quebra entra no cálculo porque a parte que estraga também foi
             paga: quem vende só o que sobrou precisa cobrir a compra inteira.
+          </p>
+          <p>
+            Não sabe a sua quebra? Veja{" "}
+            <Link
+              href="/guias/fator-de-correcao-hortifruti"
+              className="font-semibold text-forest hover:underline"
+            >
+              como medir o fator de correção
+            </Link>{" "}
+            em 4 passos.
           </p>
         </AnswerBlock>
 

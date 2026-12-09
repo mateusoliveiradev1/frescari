@@ -45,10 +45,10 @@ function getLinkState(pathname: string, href: string) {
 
 function getDesktopLinkClasses(active: boolean) {
   return [
-    "relative font-sans text-[11px] font-bold uppercase tracking-[0.18em]",
+    "relative inline-flex min-h-6 items-center py-1 font-sans text-[11px] font-bold uppercase tracking-[0.18em]",
     "transition-[color] duration-200",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 focus-visible:ring-offset-cream",
-    "after:absolute after:left-0 after:-bottom-2 after:h-px after:w-full after:origin-left after:bg-forest after:transition-transform after:duration-200",
+    "after:absolute after:left-0 after:-bottom-1 after:h-px after:w-full after:origin-left after:bg-forest after:transition-transform after:duration-200",
     active
       ? "text-forest after:scale-x-100"
       : "text-bark hover:text-forest after:scale-x-0 hover:after:scale-x-100",
@@ -398,7 +398,7 @@ export function GlobalNav() {
           {!user ? (
             <div className="flex items-center gap-3">
               <Link
-                className="hidden sm:block font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-bark hover:text-forest transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+                className="hidden min-h-6 items-center py-1 sm:inline-flex font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-bark hover:text-forest transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
                 href="/auth/login"
               >
                 Entrar

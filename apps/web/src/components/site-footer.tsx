@@ -28,6 +28,10 @@ const FOOTER_GROUPS = [
         href: "/ferramentas/simulador-desperdicio",
         label: "Simulador de desperdício",
       },
+      {
+        href: "/guias/fator-de-correcao-hortifruti",
+        label: "Guia: fator de correção",
+      },
     ],
   },
   {

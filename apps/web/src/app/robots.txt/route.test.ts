@@ -64,7 +64,13 @@ test("robots.txt allows AI search but refuses AI training", async () => {
   const body = await (await GET()).text();
 
   assert.match(body, /Content-Signal: search=yes, ai-input=yes, ai-train=no/);
-  for (const agent of ["GPTBot", "ClaudeBot", "CCBot", "Applebot-Extended"]) {
+  for (const agent of [
+    "GPTBot",
+    "ClaudeBot",
+    "CCBot",
+    "Applebot-Extended",
+    "Google-Extended",
+  ]) {
     assert.match(body, new RegExp(`User-agent: ${agent}\\nDisallow: /\\n`));
   }
   // Search and user-triggered agents must not get their own blocking group.

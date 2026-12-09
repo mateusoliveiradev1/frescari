@@ -296,6 +296,39 @@ export function getAboutPageJsonLd(description: string) {
   };
 }
 
+// A guide written and published by Frescari itself (not by a named person).
+export function getArticleJsonLd({
+  dateModified,
+  datePublished,
+  description,
+  headline,
+  path,
+}: {
+  dateModified: string;
+  datePublished: string;
+  description: string;
+  headline: string;
+  path: string;
+}) {
+  const url = buildCanonicalUrl(path);
+
+  return {
+    "@context": "https://schema.org",
+    "@id": `${url}#article`,
+    "@type": "Article",
+    author: ORGANIZATION_REF(),
+    dateModified,
+    datePublished,
+    description,
+    headline,
+    image: [buildCanonicalUrl(DEFAULT_OG_IMAGE_PATH)],
+    inLanguage: SITE_LANGUAGE,
+    mainEntityOfPage: url,
+    publisher: ORGANIZATION_REF(),
+    url,
+  };
+}
+
 export function getOrganizationJsonLd() {
   const organization: Record<string, unknown> = {
     "@context": "https://schema.org",

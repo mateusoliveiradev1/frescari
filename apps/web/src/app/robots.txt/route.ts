@@ -17,6 +17,9 @@ const AI_TRAINING_CRAWLERS = [
   "Applebot-Extended",
   "Meta-ExternalAgent",
   "Bytespider",
+  // Google-Extended controls Gemini training and grounding use; it does not
+  // affect Google Search crawling or ranking (that is Googlebot).
+  "Google-Extended",
 ] as const;
 
 export async function GET(): Promise<Response> {

@@ -21,7 +21,7 @@ const DESCRIPTION =
   "Mateus Oliveira, de Pirangi (SP), encarregado de hortifruti em supermercado, criou a Frescari para aproximar quem planta de quem compra.";
 
 export const metadata: Metadata = buildSeoMetadata({
-  title: "Sobre a Frescari: quem criou e por quê | Frescari",
+  title: "Quem criou a Frescari e por quê | Frescari",
   description: DESCRIPTION,
   path: PAGE_PATH,
 });

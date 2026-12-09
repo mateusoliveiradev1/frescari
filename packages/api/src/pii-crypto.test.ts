@@ -37,7 +37,14 @@ test("a wrong key or a tampered value fails instead of returning garbage", () =>
   const otherKey = randomBytes(32).toString("base64");
   assert.throws(() => decryptPii(stored, otherKey));
 
-  const tampered = `${stored.slice(0, -2)}AA`;
+  // Flip one bit of the ciphertext. Overwriting the last base64url chars
+  // with "AA" was a no-op about 1 run in 1024 (they already decoded to the
+  // same bytes), which made this test flaky.
+  const sep = stored.lastIndexOf(":");
+  const data = Buffer.from(stored.slice(sep + 1), "base64url");
+  data[0] = (data[0] ?? 0) ^ 0x01;
+  const tampered = `${stored.slice(0, sep + 1)}${data.toString("base64url")}`;
+  assert.notEqual(tampered, stored);
   assert.throws(() => decryptPii(tampered, KEY));
 });
 

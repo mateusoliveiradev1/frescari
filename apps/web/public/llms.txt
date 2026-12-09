@@ -9,7 +9,7 @@
 - Lotes nas últimas 24 horas de validade ficam 40% mais baratos automaticamente.
 - O frete é calculado pelo endereço antes de pagar; o comprador escolhe o dia e o período de entrega entre os que o produtor atende.
 - Em itens vendidos por quilo, o pagamento é autorizado com uma pequena margem e só o peso real informado pelo produtor é cobrado.
-- Pagamento com cartão pelo Stripe. Cancelamento antes da separação, com estorno automático.
+- Pagamento com cartão pelo Stripe. Cancelamento antes da separação, com estorno automático nas condições da política de cancelamento (taxas e regras para perecíveis na página de cancelamento).
 - O carrinho separa os itens por produtor; cada pedido tem o seu frete e a sua entrega.
 
 ## Para quem vende (produtores)
@@ -23,7 +23,7 @@
 
 ## Páginas principais
 
-- [Catálogo](https://frescari.com.br/catalogo): os lotes publicados pelos produtores, por categoria e por cidade. Os primeiros produtores ainda estão cadastrando a oferta.
+- [Catálogo](https://frescari.com.br/catalogo): onde os produtores publicam os lotes, organizados por categoria e por cidade. Os primeiros produtores ainda estão cadastrando a oferta, então o catálogo pode estar vazio.
 - [Para restaurantes](https://frescari.com.br/para-restaurantes): como comprar.
 - [Para produtores](https://frescari.com.br/para-produtores): como vender e quanto custa.
 - [Sobre](https://frescari.com.br/sobre): quem criou a Frescari e por quê. Fundador: Mateus Oliveira, de Pirangi (SP), encarregado do setor de hortifruti de uma grande rede de supermercados.
@@ -33,6 +33,10 @@
 - [Ferramentas](https://frescari.com.br/ferramentas): as duas ferramentas abaixo.
 - [Calculadora de margem com quebra](https://frescari.com.br/ferramentas/calculadora-margem-hortifruti): preço de venda que mantém a margem considerando a perda e os custos extras.
 - [Simulador de desperdício](https://frescari.com.br/ferramentas/simulador-desperdicio): quanto a perda de hortifruti custa por mês e por ano, e quanto se economiza reduzindo-a.
+
+## Guias
+
+- [Fator de correção de hortifruti](https://frescari.com.br/guias/fator-de-correcao-hortifruti): o que é (peso bruto ÷ peso líquido), como medir em 4 passos e como muda o custo real e o preço de venda.
 
 ## Regras e políticas
 

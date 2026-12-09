@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { AnswerBlock } from "@/components/answer-block";
 import { FreeToolsCallout } from "@/components/free-tools-callout";
 import { buildFaqPageJsonLd } from "@/lib/catalog-commercial";
 import { serializeJsonLd } from "@/lib/catalog-seo";
-import { buildSeoMetadata, getServiceJsonLd } from "@/lib/seo";
+import {
+  buildSeoMetadata,
+  getBreadcrumbJsonLd,
+  getServiceJsonLd,
+} from "@/lib/seo";
 
 // Landing page for producers. Every claim here maps to something the
 // platform does today (fee: PLATFORM_FEE_RATE in the checkout router; payout
@@ -38,7 +43,7 @@ const PRICING = [
 const BENEFITS = [
   {
     title: "Compradores com intenção de compra",
-    text: "Restaurantes, mercados e cozinhas da sua região procuram hortifruti no catálogo e compram direto de você.",
+    text: "Restaurantes, mercados e cozinhas da sua região compram no catálogo direto de você, sem intermediário.",
   },
   {
     title: "Você manda no preço",
@@ -105,7 +110,7 @@ const FAQ = [
   {
     question: "E se eu precisar cancelar um pedido?",
     answer:
-      "Você pode cancelar pelo painel, por exemplo quando faltar produto. O comprador recebe o estorno automaticamente, e a comissão também é revertida.",
+      "Você pode cancelar pelo painel, por exemplo quando faltar produto. O comprador recebe o estorno automaticamente, nas condições da política de cancelamento, e a comissão também é revertida.",
   },
   {
     question: "Preciso entender de tecnologia?",
@@ -129,6 +134,10 @@ export default function ForProducersPage() {
               path: PAGE_PATH,
               serviceType: "Marketplace B2B de hortifruti",
             }),
+            getBreadcrumbJsonLd(PAGE_PATH, [
+              { name: "Início", path: "/" },
+              { name: "Para produtores", path: PAGE_PATH },
+            ]),
           ]),
         }}
       />
@@ -166,6 +175,24 @@ export default function ForProducersPage() {
       </section>
 
       <div className="mx-auto flex max-w-[1100px] flex-col gap-20 px-6 py-16 lg:px-12">
+        <AnswerBlock
+          id="como-vender-direto"
+          question="Como vender hortifruti direto para restaurantes?"
+          example="você publica um lote de tomate por caixa, com preço, quantidade e data de colheita; um restaurante dentro do seu raio compra, paga com cartão e escolhe o dia e o período de entrega que você atende."
+        >
+          <p>
+            Crie uma conta de produtor grátis, cadastre a fazenda com o raio de
+            entrega, o frete e os dias em que entrega, e publique os lotes com o
+            preço que você define.
+          </p>
+          <p>
+            Restaurantes, mercados e cozinhas da sua região compram pelo
+            catálogo. Você entrega o pedido e recebe automaticamente na sua
+            conta do Stripe: o valor dos produtos menos 10% de comissão, mais o
+            frete inteiro.
+          </p>
+        </AnswerBlock>
+
         <section aria-labelledby="quanto-custa" className="space-y-8">
           <h2
             id="quanto-custa"
@@ -197,8 +224,9 @@ export default function ForProducersPage() {
           </ul>
           <p className="max-w-3xl text-sm leading-relaxed text-bark">
             Exemplo: num pedido de R$ 200 em produtos com R$ 20 de frete, a
-            comissão é de R$ 20 (10% de R$ 200) e você recebe R$ 200. Taxas do
-            parceiro de pagamento, quando houver, seguem a{" "}
+            comissão é de R$ 20 (10% de R$ 200) e você recebe R$ 180 pelos
+            produtos mais os R$ 20 do frete: R$ 200 no total. Taxas do parceiro
+            de pagamento, quando houver, seguem a{" "}
             <Link
               href="/pagamentos-e-repasses"
               className="font-semibold text-forest hover:underline"
