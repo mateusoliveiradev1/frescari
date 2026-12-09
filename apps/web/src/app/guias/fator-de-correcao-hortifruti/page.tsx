@@ -5,6 +5,7 @@ import { AnswerBlock } from "@/components/answer-block";
 import { serializeJsonLd } from "@/lib/catalog-seo";
 import {
   buildSeoMetadata,
+  FOUNDER,
   getArticleJsonLd,
   getBreadcrumbJsonLd,
 } from "@/lib/seo";
@@ -16,12 +17,13 @@ import {
 
 const PAGE_PATH = "/guias/fator-de-correcao-hortifruti";
 const TITLE = "Fator de correção de hortifruti: como calcular e usar";
+const SEO_TITLE = "Fator de correção de hortifruti: como calcular";
 const DESCRIPTION =
   "O que é o fator de correção, como medir o seu em 4 passos e como ele muda o custo real e o preço de venda de frutas, legumes e verduras.";
 const PUBLISHED = "2026-12-09";
 
 export const metadata: Metadata = buildSeoMetadata({
-  title: `${TITLE} | Frescari`,
+  title: `${SEO_TITLE} | Frescari`,
   description: DESCRIPTION,
   path: PAGE_PATH,
 });
@@ -89,7 +91,11 @@ export default function FatorDeCorrecaoPage() {
             aproveitável custa de verdade.
           </p>
           <p className="text-xs text-bark/80">
-            Publicado pela Frescari em{" "}
+            Por{" "}
+            <Link href={FOUNDER.path} className="font-semibold hover:underline">
+              {FOUNDER.name}
+            </Link>
+            , encarregado de hortifruti e fundador da Frescari · Publicado em{" "}
             <time dateTime={PUBLISHED}>9 de dezembro de 2026</time>
           </p>
         </div>
@@ -181,8 +187,33 @@ export default function FatorDeCorrecaoPage() {
           </p>
           <p className="text-base leading-relaxed text-bark">
             Para transformar o fator de correção em porcentagem de perda, use:
-            perda = 1 − (1 ÷ fator). Um fator de 1,33 dá 1 − 0,75 = 25%.
+            perda = 1 − (1 ÷ fator). Um fator de 1,33 dá cerca de 25% (10 kg ÷
+            7,5 kg é exatamente 25%).
           </p>
+        </section>
+
+        <section aria-labelledby="referencias" className="space-y-3">
+          <h2
+            id="referencias"
+            className="font-display text-2xl font-bold text-soil"
+          >
+            Referências
+          </h2>
+          <p className="text-sm leading-relaxed text-bark">
+            A definição de fator de correção como peso bruto dividido pelo peso
+            líquido é a usada nos livros de técnica dietética, por exemplo:
+          </p>
+          <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed text-bark">
+            <li>
+              ORNELLAS, Lieselotte Hoeschl.{" "}
+              <cite>Técnica dietética: seleção e preparo de alimentos</cite>.
+              São Paulo: Atheneu.
+            </li>
+            <li>
+              PHILIPPI, Sonia Tucunduva.{" "}
+              <cite>Nutrição e técnica dietética</cite>. Barueri: Manole.
+            </li>
+          </ul>
         </section>
 
         <section className="flex flex-col items-start gap-5 rounded-[28px] bg-forest px-8 py-10 text-cream">

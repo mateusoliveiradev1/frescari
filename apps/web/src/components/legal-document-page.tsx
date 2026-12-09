@@ -32,7 +32,7 @@ export function LegalDocumentPage({ slug }: { slug: LegalDocumentSlug }) {
       />
       <div className="mx-auto flex max-w-[76rem] flex-col gap-8">
         <div className="flex items-center justify-between gap-4">
-          <BrandLogo size="sm" />
+          <BrandLogo priority size="sm" />
           <Link
             className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-forest underline-offset-4 transition-[color] hover:text-soil hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
             href="/auth/register"
