@@ -57,3 +57,26 @@ test("robots.txt blocks internal áreas and advertises the sitemap", async () =>
   assert.doesNotMatch(body, /Disallow: \/_next/);
   assert.match(body, /Sitemap: https:\/\/frescari\.com\.br\/sitemap\.xml/);
 });
+
+test("robots.txt allows AI search but refuses AI training", async () => {
+  const { GET } = await import("./route");
+
+  const body = await (await GET()).text();
+
+  assert.match(body, /Content-Signal: search=yes, ai-input=yes, ai-train=no/);
+  for (const agent of ["GPTBot", "ClaudeBot", "CCBot", "Applebot-Extended"]) {
+    assert.match(body, new RegExp(`User-agent: ${agent}\\nDisallow: /\\n`));
+  }
+  // Search and user-triggered agents must not get their own blocking group.
+  for (const agent of [
+    "OAI-SearchBot",
+    "ChatGPT-User",
+    "Claude-SearchBot",
+    "Claude-User",
+    "PerplexityBot",
+    "Googlebot",
+    "Bingbot",
+  ]) {
+    assert.doesNotMatch(body, new RegExp(`User-agent: ${agent}\\b`));
+  }
+});

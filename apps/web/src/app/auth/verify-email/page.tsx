@@ -4,9 +4,11 @@ import type { EmailVerificationIntent } from "@/lib/email-verification";
 import { getPostAuthRedirectPath } from "@/lib/post-auth-redirect";
 import { getRequestAuthSession } from "@/lib/server-session";
 
+import { buildAuthPageMetadata } from "../auth-metadata";
 import { VerifyEmailClient } from "./verify-email-client";
 
 export const dynamic = "force-dynamic";
+export const metadata = buildAuthPageMetadata("verifyEmail");
 
 type VerifyEmailPageProps = {
   searchParams: Promise<{

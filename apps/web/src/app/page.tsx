@@ -140,6 +140,22 @@ const faq = [
   },
 ];
 
+const FOOTER_LINKS = [
+  { href: "/para-restaurantes", label: "Para restaurantes" },
+  { href: "/para-produtores", label: "Para produtores" },
+  { href: "/catalogo", label: "Catálogo" },
+  {
+    href: "/ferramentas/calculadora-margem-hortifruti",
+    label: "Calculadora de margem",
+  },
+  {
+    href: "/ferramentas/simulador-desperdicio",
+    label: "Simulador de desperdício",
+  },
+  { href: "/termos", label: "Termos" },
+  { href: "/privacidade", label: "Privacidade" },
+];
+
 const currentYear = new Date().getFullYear();
 const homeStructuredData = getHomeJsonLd();
 
@@ -191,24 +207,23 @@ export default function Home() {
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Link href="/catalogo" className="w-full sm:w-auto">
-                <Button
-                  variant="primary"
-                  size="lg"
-                  className="h-14 w-full sm:h-12 sm:w-auto shadow-[0_8px_28px_-14px_rgba(13,51,33,0.45)] hover:shadow-[0_12px_36px_-14px_rgba(13,51,33,0.55)]"
-                >
-                  Ver o catálogo
-                </Button>
-              </Link>
-              <Link href="/para-produtores" className="w-full sm:w-auto">
-                <Button
-                  variant="ghost"
-                  size="lg"
-                  className="h-14 w-full sm:h-12 sm:w-auto"
-                >
-                  Sou produtor
-                </Button>
-              </Link>
+              {/* asChild: one link, not a button nested inside a link. */}
+              <Button
+                asChild
+                variant="primary"
+                size="lg"
+                className="h-14 w-full sm:h-12 sm:w-auto shadow-[0_8px_28px_-14px_rgba(13,51,33,0.45)] hover:shadow-[0_12px_36px_-14px_rgba(13,51,33,0.55)]"
+              >
+                <Link href="/catalogo">Ver o catálogo</Link>
+              </Button>
+              <Button
+                asChild
+                variant="ghost"
+                size="lg"
+                className="h-14 w-full sm:h-12 sm:w-auto"
+              >
+                <Link href="/para-produtores">Sou produtor</Link>
+              </Button>
             </div>
           </ScrollReveal>
 
@@ -405,14 +420,21 @@ export default function Home() {
           </div>
 
           <p className="font-sans text-sm text-bark">
-            Quer fazer as contas antes?{" "}
+            Quer fazer as contas antes? Use a{" "}
             <Link
               className="font-semibold text-forest hover:underline"
-              href="/ferramentas"
+              href="/ferramentas/calculadora-margem-hortifruti"
             >
-              Use as ferramentas grátis
+              calculadora de margem com quebra
             </Link>{" "}
-            de margem e de desperdício.
+            ou o{" "}
+            <Link
+              className="font-semibold text-forest hover:underline"
+              href="/ferramentas/simulador-desperdicio"
+            >
+              simulador de desperdício
+            </Link>
+            . Grátis, sem cadastro.
           </p>
         </div>
       </section>
@@ -434,23 +456,21 @@ export default function Home() {
             </div>
 
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-              <Link href="/catalogo" className="w-full sm:w-auto">
-                <Button
-                  variant="secondary"
-                  size="lg"
-                  className="h-14 w-full sm:h-12 sm:w-auto"
-                >
-                  Ver o catálogo
-                </Button>
-              </Link>
-              <Link href="/para-produtores" className="w-full sm:w-auto">
-                <Button
-                  size="lg"
-                  className="h-14 w-full border-cream bg-cream text-forest shadow-[0_8px_28px_-18px_rgba(249,246,240,0.35)] hover:border-cream-dark hover:bg-cream-dark sm:h-12 sm:w-auto"
-                >
-                  Vender na Frescari
-                </Button>
-              </Link>
+              <Button
+                asChild
+                variant="secondary"
+                size="lg"
+                className="h-14 w-full sm:h-12 sm:w-auto"
+              >
+                <Link href="/catalogo">Ver o catálogo</Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                className="h-14 w-full border-cream bg-cream text-forest shadow-[0_8px_28px_-18px_rgba(249,246,240,0.35)] hover:border-cream-dark hover:bg-cream-dark sm:h-12 sm:w-auto"
+              >
+                <Link href="/para-produtores">Vender na Frescari</Link>
+              </Button>
             </div>
           </div>
         </ScrollReveal>
@@ -461,23 +481,17 @@ export default function Home() {
           <BrandLogo size="sm" />
           <nav
             aria-label="Links do rodapé"
-            className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs font-semibold text-bark"
+            className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-xs font-semibold text-bark"
           >
-            <Link className="hover:text-forest" href="/para-restaurantes">
-              Para restaurantes
-            </Link>
-            <Link className="hover:text-forest" href="/para-produtores">
-              Para produtores
-            </Link>
-            <Link className="hover:text-forest" href="/ferramentas">
-              Ferramentas grátis
-            </Link>
-            <Link className="hover:text-forest" href="/termos">
-              Termos
-            </Link>
-            <Link className="hover:text-forest" href="/privacidade">
-              Privacidade
-            </Link>
+            {FOOTER_LINKS.map((link) => (
+              <Link
+                className="inline-flex min-h-6 items-center py-1 hover:text-forest"
+                href={link.href}
+                key={link.href}
+              >
+                {link.label}
+              </Link>
+            ))}
           </nav>
           <p className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-bark/60">
             © {currentYear} Frescari - Marketplace B2B de hortifruti.

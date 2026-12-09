@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 
+import { AnswerBlock } from "@/components/answer-block";
 import { buildFaqPageJsonLd } from "@/lib/catalog-commercial";
 import { serializeJsonLd } from "@/lib/catalog-seo";
-import { buildSeoMetadata } from "@/lib/seo";
+import {
+  buildSeoMetadata,
+  getBreadcrumbJsonLd,
+  getFreeToolJsonLd,
+} from "@/lib/seo";
 
 import {
   ToolCta,
@@ -13,11 +18,14 @@ import {
 } from "../tool-page-parts";
 import { WasteSimulator } from "./waste-simulator";
 
+const PAGE_PATH = "/ferramentas/simulador-desperdicio";
+const DESCRIPTION =
+  "Veja quanto dinheiro o desperdício de frutas, legumes e verduras custa ao seu restaurante por mês e por ano, e quanto você economiza reduzindo a perda.";
+
 export const metadata: Metadata = buildSeoMetadata({
-  title: "Simulador de desperdício de hortifruti em restaurantes | Frescari",
-  description:
-    "Veja quanto dinheiro o desperdício de frutas, legumes e verduras custa ao seu restaurante por mês e por ano, e quanto você economiza reduzindo a perda.",
-  path: "/ferramentas/simulador-desperdicio",
+  title: "Simulador de desperdício de hortifruti | Frescari",
+  description: DESCRIPTION,
+  path: PAGE_PATH,
 });
 
 const FAQ: ToolFaqItem[] = [
@@ -49,7 +57,19 @@ export default function WasteSimulatorPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(buildFaqPageJsonLd(FAQ)),
+          __html: serializeJsonLd([
+            buildFaqPageJsonLd(FAQ),
+            getFreeToolJsonLd({
+              description: DESCRIPTION,
+              name: "Simulador de desperdício de hortifruti",
+              path: PAGE_PATH,
+            }),
+            getBreadcrumbJsonLd(PAGE_PATH, [
+              { name: "Início", path: "/" },
+              { name: "Ferramentas", path: "/ferramentas" },
+              { name: "Simulador de desperdício", path: PAGE_PATH },
+            ]),
+          ]),
         }}
       />
 
@@ -61,6 +81,21 @@ export default function WasteSimulatorPage() {
 
       <div className="mx-auto flex max-w-[1100px] flex-col gap-16 px-6 py-14 lg:px-12">
         <WasteSimulator />
+
+        {/* Same formula as simulateWaste in lib/free-tools.ts (52 weeks a
+            year, month = year ÷ 12). */}
+        <AnswerBlock
+          id="quanto-custa-o-desperdicio"
+          question="Quanto custa o desperdício de hortifruti em um restaurante?"
+          example="R$ 3.000,00 de compras por semana com 12% de perda são R$ 360,00 por semana, R$ 1.560,00 por mês e R$ 18.720,00 por ano. Baixando a perda para 5%, a economia é de R$ 10.920,00 por ano."
+        >
+          <p>
+            Multiplique o que você gasta por semana com frutas, legumes e
+            verduras pela porcentagem que vai para o lixo: esse é o prejuízo
+            semanal. Vezes 52 semanas dá o custo do ano, e o ano dividido por 12
+            dá o custo do mês.
+          </p>
+        </AnswerBlock>
 
         <ToolSection id="como-calcula" title="Como o cálculo funciona">
           <p className="max-w-3xl text-sm leading-relaxed text-bark">

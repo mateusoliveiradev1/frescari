@@ -23,9 +23,22 @@
 
 ## Páginas principais
 
-- [Catálogo](https://frescari.com.br/catalogo): lotes à venda, por categoria e por cidade.
+- [Catálogo](https://frescari.com.br/catalogo): os lotes publicados pelos produtores, por categoria e por cidade. Os primeiros produtores ainda estão cadastrando a oferta.
 - [Para restaurantes](https://frescari.com.br/para-restaurantes): como comprar.
 - [Para produtores](https://frescari.com.br/para-produtores): como vender e quanto custa.
-- [Ferramentas grátis](https://frescari.com.br/ferramentas): calculadora de margem com quebra e simulador de desperdício.
+
+## Ferramentas grátis (sem cadastro)
+
+- [Ferramentas](https://frescari.com.br/ferramentas): as duas ferramentas abaixo.
+- [Calculadora de margem com quebra](https://frescari.com.br/ferramentas/calculadora-margem-hortifruti): preço de venda que mantém a margem considerando a perda e os custos extras.
+- [Simulador de desperdício](https://frescari.com.br/ferramentas/simulador-desperdicio): quanto a perda de hortifruti custa por mês e por ano, e quanto se economiza reduzindo-a.
+
+## Regras e políticas
+
 - [Pagamentos, comissões e repasses](https://frescari.com.br/pagamentos-e-repasses): regras financeiras completas.
-- [Termos de uso](https://frescari.com.br/termos) e [Privacidade](https://frescari.com.br/privacidade).
+- [Cancelamento, estorno e chargeback](https://frescari.com.br/cancelamento-estorno-e-chargeback): quando cancelar, estornos e direito de arrependimento.
+- [Termos comerciais](https://frescari.com.br/termos-comerciais): papéis de produtor e comprador, frete, produtos proibidos e disputas.
+- [Termos de uso](https://frescari.com.br/termos): regras gerais da plataforma.
+- [Aviso de privacidade](https://frescari.com.br/privacidade): como os dados pessoais são tratados.
+
+Atualizado em 2026-12-09.

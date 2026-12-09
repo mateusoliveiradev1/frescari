@@ -403,15 +403,14 @@ export function GlobalNav() {
               >
                 Entrar
               </Link>
-              <Link href="/auth/register">
-                <Button
-                  variant="primary"
-                  size="sm"
-                  className="h-9 px-4 sm:h-10 sm:px-6"
-                >
-                  Começar
-                </Button>
-              </Link>
+              <Button
+                asChild
+                variant="primary"
+                size="sm"
+                className="h-9 px-4 sm:h-10 sm:px-6"
+              >
+                <Link href="/auth/register">Começar</Link>
+              </Button>
             </div>
           ) : null}
 

@@ -21,14 +21,17 @@ type BrandLogoProps = {
 
 const sizeStyles = {
   sm: {
+    heightPx: 32,
     image: "h-8 w-auto",
     inversePlate: "rounded-xl px-2.5 py-1.5",
   },
   md: {
+    heightPx: 40,
     image: "h-10 w-auto",
     inversePlate: "rounded-2xl px-3 py-2",
   },
   lg: {
+    heightPx: 48,
     image: "h-12 w-auto",
     inversePlate: "rounded-[1.35rem] px-3.5 py-2.5",
   },
@@ -60,6 +63,13 @@ export function BrandLogo({
   const assetPath = BRAND_IMAGE_PATHS[assetKey];
   const currentSize = sizeStyles[size];
   const usesInversePlate = variant === "inverse";
+  // Width and height at the size the logo is drawn, so next/image builds a
+  // 1x/2x srcset for that size instead of for the 445px source (the home
+  // page's LCP image was fetched at 1080w for a ~150px slot).
+  const renderedHeight = currentSize.heightPx;
+  const renderedWidth = Math.round(
+    (assetDimensions.width / assetDimensions.height) * renderedHeight,
+  );
 
   return (
     <span className={cn("inline-flex items-center", className)}>
@@ -80,11 +90,11 @@ export function BrandLogo({
           alt="Frescari"
           className={cn("block select-none", currentSize.image, imageClassName)}
           draggable={false}
-          height={assetDimensions.height}
+          height={renderedHeight}
           loading={priority ? "eager" : undefined}
           preload={priority}
           src={assetPath}
-          width={assetDimensions.width}
+          width={renderedWidth}
         />
       </span>
     </span>

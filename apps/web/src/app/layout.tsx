@@ -22,9 +22,11 @@ const playfairDisplay = Playfair_Display({
   weight: ["600", "700", "900"],
 });
 
+// No italic: every italic on the site is in the display font, so loading
+// DM Sans italic only added a preloaded font file to each page.
 const dmSans = DM_Sans({
   display: "swap",
-  style: ["normal", "italic"],
+  style: ["normal"],
   subsets: ["latin"],
   variable: "--font-sans",
   weight: ["300", "400", "500", "600"],

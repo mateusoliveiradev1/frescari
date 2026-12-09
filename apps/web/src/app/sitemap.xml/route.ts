@@ -61,12 +61,12 @@ export async function GET(): Promise<Response> {
       (path) => [`${siteUrl}${path}`, { url: `${siteUrl}${path}` }] as const,
     ),
     ...legalDocumentLinks.map(
-      ({ slug }) =>
+      ({ href, slug }) =>
         [
-          `${siteUrl}/${slug}`,
+          `${siteUrl}${href}`,
           {
             lastmod: getLegalDocumentLastModifiedIso(slug),
-            url: `${siteUrl}/${slug}`,
+            url: `${siteUrl}${href}`,
           },
         ] as const,
     ),

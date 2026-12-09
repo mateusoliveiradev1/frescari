@@ -154,6 +154,92 @@ export function buildNoIndexMetadata(
   });
 }
 
+const COMPANY_EMAIL_DOMAINS = ["frescari.com.br", "frescari.com"];
+
+export function isCompanyEmail(email: string | undefined): email is string {
+  const domain = email?.split("@")[1]?.toLowerCase();
+
+  return Boolean(domain && COMPANY_EMAIL_DOMAINS.includes(domain));
+}
+
+const ORGANIZATION_REF = () => ({
+  "@id": `${buildCanonicalUrl("/")}#organization`,
+});
+
+export function getBreadcrumbJsonLd(
+  path: string,
+  items: Array<{ name: string; path: string }>,
+) {
+  return {
+    "@context": "https://schema.org",
+    "@id": `${buildCanonicalUrl(path)}#breadcrumb`,
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      item: buildCanonicalUrl(item.path),
+      name: item.name,
+      position: index + 1,
+    })),
+  };
+}
+
+// A free browser tool: WebApplication with a zero-price offer.
+export function getFreeToolJsonLd({
+  description,
+  name,
+  path,
+}: {
+  description: string;
+  name: string;
+  path: string;
+}) {
+  const url = buildCanonicalUrl(path);
+
+  return {
+    "@context": "https://schema.org",
+    "@id": `${url}#app`,
+    "@type": "WebApplication",
+    applicationCategory: "BusinessApplication",
+    description,
+    inLanguage: SITE_LANGUAGE,
+    isAccessibleForFree: true,
+    name,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
+    operatingSystem: "Web",
+    publisher: ORGANIZATION_REF(),
+    url,
+  };
+}
+
+export function getServiceJsonLd({
+  audience,
+  description,
+  name,
+  path,
+  serviceType,
+}: {
+  audience: string;
+  description: string;
+  name: string;
+  path: string;
+  serviceType: string;
+}) {
+  const url = buildCanonicalUrl(path);
+
+  return {
+    "@context": "https://schema.org",
+    "@id": `${url}#service`,
+    "@type": "Service",
+    areaServed: "BR",
+    audience: { "@type": "Audience", audienceType: audience },
+    description,
+    name,
+    provider: ORGANIZATION_REF(),
+    serviceType,
+    url,
+  };
+}
+
 export function getOrganizationJsonLd() {
   const organization: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -168,7 +254,11 @@ export function getOrganizationJsonLd() {
     url: buildCanonicalUrl("/"),
   };
 
-  if (DEFAULT_SUPPORT_EMAIL) {
+  // The structured data names the company, so it only carries a mailbox on
+  // the company's own domain. A personal address set in
+  // NEXT_PUBLIC_LEGAL_SUPPORT_EMAIL still serves the legal pages, but is
+  // never published as the organization's contact.
+  if (isCompanyEmail(DEFAULT_SUPPORT_EMAIL)) {
     organization.contactPoint = [
       {
         "@type": "ContactPoint",

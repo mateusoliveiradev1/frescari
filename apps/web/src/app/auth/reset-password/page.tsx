@@ -1,6 +1,9 @@
 import { readPasswordResetPageState } from "@/lib/password-reset";
 
+import { buildAuthPageMetadata } from "../auth-metadata";
 import { ResetPasswordForm } from "./reset-password-form";
+
+export const metadata = buildAuthPageMetadata("resetPassword");
 
 type ResetPasswordPageProps = {
   searchParams: Promise<{

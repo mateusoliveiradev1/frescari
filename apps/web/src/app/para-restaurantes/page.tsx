@@ -1,18 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { AnswerBlock } from "@/components/answer-block";
+import { FreeToolsCallout } from "@/components/free-tools-callout";
 import { buildFaqPageJsonLd } from "@/lib/catalog-commercial";
 import { serializeJsonLd } from "@/lib/catalog-seo";
-import { buildSeoMetadata } from "@/lib/seo";
+import { buildSeoMetadata, getServiceJsonLd } from "@/lib/seo";
 
 // Landing page for buyers (restaurants, markets, kitchens). Every claim here
 // maps to something the platform does today; keep it that way when editing.
 
+const PAGE_PATH = "/para-restaurantes";
+const DESCRIPTION =
+  "Compre hortifruti direto de produtores: preço do produtor, data de colheita em cada lote, janela de entrega escolhida por você e pagamento protegido.";
+
 export const metadata: Metadata = buildSeoMetadata({
   title: "Hortifruti direto do produtor para restaurantes | Frescari",
-  description:
-    "Compre hortifruti direto de produtores: preço do produtor, data de colheita em cada lote, janela de entrega escolhida por você e pagamento protegido.",
-  path: "/para-restaurantes",
+  description: DESCRIPTION,
+  path: PAGE_PATH,
 });
 
 const BENEFITS = [
@@ -100,7 +105,16 @@ export default function ForRestaurantsPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(buildFaqPageJsonLd(FAQ)),
+          __html: serializeJsonLd([
+            buildFaqPageJsonLd(FAQ),
+            getServiceJsonLd({
+              audience: "Restaurantes, mercados e cozinhas profissionais",
+              description: DESCRIPTION,
+              name: "Compra de hortifruti direto do produtor",
+              path: PAGE_PATH,
+              serviceType: "Marketplace B2B de hortifruti",
+            }),
+          ]),
         }}
       />
 
@@ -137,6 +151,22 @@ export default function ForRestaurantsPage() {
       </section>
 
       <div className="mx-auto flex max-w-[1100px] flex-col gap-20 px-6 py-16 lg:px-12">
+        <AnswerBlock
+          id="como-comprar-direto"
+          question="Como comprar hortifruti direto do produtor para um restaurante?"
+          example="você escolhe um lote no catálogo, vê o preço por quilo, caixa ou unidade e a data de colheita, confere o frete calculado para o seu endereço e marca o dia e o período de entrega que o produtor atende."
+        >
+          <p>
+            Crie uma conta de comprador grátis, sem mensalidade, e compre no
+            catálogo os lotes publicados pelos produtores da sua região. Você
+            paga com cartão só os produtos e o frete.
+          </p>
+          <p>
+            Cada pedido é entregue pelo próprio produtor. Em itens vendidos por
+            quilo, só o peso real informado pelo produtor é cobrado.
+          </p>
+        </AnswerBlock>
+
         <section aria-labelledby="por-que" className="space-y-8">
           <h2
             id="por-que"
@@ -188,6 +218,8 @@ export default function ForRestaurantsPage() {
             ))}
           </ol>
         </section>
+
+        <FreeToolsCallout heading="Faça as contas antes de comprar" />
 
         <section aria-labelledby="duvidas" className="space-y-6">
           <h2
