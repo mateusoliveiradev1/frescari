@@ -84,6 +84,20 @@ export default function AboutPage() {
               mercadoria que chega, escolhe o que vai para a exposição e vê, no
               fim do dia, o que não deu para vender.
             </p>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/para-restaurantes"
+                className="rounded-sm bg-forest px-6 py-3 text-sm font-bold uppercase tracking-wider text-cream transition-colors hover:bg-forest/90"
+              >
+                Sou comprador
+              </Link>
+              <Link
+                href="/para-produtores"
+                className="rounded-sm border border-forest/30 px-6 py-3 text-sm font-bold uppercase tracking-wider text-forest transition-colors hover:bg-forest/5"
+              >
+                Sou produtor
+              </Link>
+            </div>
           </div>
 
           <figure className="mx-auto w-full max-w-[320px] lg:max-w-none">

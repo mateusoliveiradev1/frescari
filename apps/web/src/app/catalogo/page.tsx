@@ -17,7 +17,11 @@ import {
   type PublicCatalogLot,
 } from "@/lib/catalog-public";
 import { getSiteUrl, sanitizeText, serializeJsonLd } from "@/lib/catalog-seo";
-import { buildSeoMetadata, getBreadcrumbJsonLd } from "@/lib/seo";
+import {
+  buildCanonicalUrl,
+  buildSeoMetadata,
+  getBreadcrumbJsonLd,
+} from "@/lib/seo";
 
 export const revalidate = 3600;
 
@@ -197,6 +201,28 @@ async function CatalogPageContent({ siteUrl }: { siteUrl: string }) {
   const categoryRegions = buildCategoryRegionSummaries(lots);
   const productRegions = buildProductRegionSummaries(lots);
   const regions = buildSupplierRegionSummaries(lots);
+  const catalogParts = [
+    ...categories.slice(0, 8).map((category) => ({
+      "@type": "CollectionPage",
+      name: sanitizeText(category.name),
+      url: `${siteUrl}${category.path}`,
+    })),
+    ...regions.slice(0, 8).map((region) => ({
+      "@type": "CollectionPage",
+      name: sanitizeText(region.name),
+      url: `${siteUrl}${region.path}`,
+    })),
+    ...categoryRegions.slice(0, 8).map((region) => ({
+      "@type": "CollectionPage",
+      name: sanitizeText(region.name),
+      url: `${siteUrl}${region.path}`,
+    })),
+    ...productRegions.slice(0, 8).map((region) => ({
+      "@type": "CollectionPage",
+      name: sanitizeText(region.name),
+      url: `${siteUrl}${region.path}`,
+    })),
+  ];
   const catalogJsonLd = {
     "@context": "https://schema.org",
     "@id": `${siteUrl}/catalogo#webpage`,
@@ -209,28 +235,10 @@ async function CatalogPageContent({ siteUrl }: { siteUrl: string }) {
       200,
     ),
     url: `${siteUrl}/catalogo`,
-    hasPart: [
-      ...categories.slice(0, 8).map((category) => ({
-        "@type": "CollectionPage",
-        name: sanitizeText(category.name),
-        url: `${siteUrl}${category.path}`,
-      })),
-      ...regions.slice(0, 8).map((region) => ({
-        "@type": "CollectionPage",
-        name: sanitizeText(region.name),
-        url: `${siteUrl}${region.path}`,
-      })),
-      ...categoryRegions.slice(0, 8).map((region) => ({
-        "@type": "CollectionPage",
-        name: sanitizeText(region.name),
-        url: `${siteUrl}${region.path}`,
-      })),
-      ...productRegions.slice(0, 8).map((region) => ({
-        "@type": "CollectionPage",
-        name: sanitizeText(region.name),
-        url: `${siteUrl}${region.path}`,
-      })),
-    ],
+    inLanguage: "pt-BR",
+    isPartOf: { "@id": `${buildCanonicalUrl("/")}#website` },
+    // No empty hasPart: list shortcuts only when lots created them.
+    ...(catalogParts.length > 0 && { hasPart: catalogParts }),
     // An ItemList with zero items says nothing: emit it only with lots.
     ...(lots.length > 0 && {
       mainEntity: {
@@ -297,20 +305,38 @@ async function CatalogPageContent({ siteUrl }: { siteUrl: string }) {
                 </span>
               ))}
             </div>
+
+            {lots.length === 0 ? (
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Button asChild variant="primary">
+                  <Link href="/auth/register">Criar conta de comprador</Link>
+                </Button>
+                <Button asChild variant="ghost">
+                  <Link href="/para-produtores">Sou produtor</Link>
+                </Button>
+              </div>
+            ) : null}
           </div>
         </header>
 
         <section className="space-y-6">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div className="space-y-2">
-              <p className="field-label">Seleção do dia</p>
+              <p className="field-label">
+                {lots.length > 0 ? "Seleção do dia" : "Em breve"}
+              </p>
               <h2 className="font-display text-3xl font-black tracking-[-0.04em] text-soil">
-                Lotes publicados hoje
+                {lots.length > 0
+                  ? "Lotes publicados hoje"
+                  : "Os primeiros lotes estão chegando"}
               </h2>
             </div>
-            <p className="font-sans text-sm leading-6 text-bark/70">
-              Atualizado a cada hora, com o preço e a quantidade de cada lote.
-            </p>
+            {/* Freshness claims only when there is something fresh to show. */}
+            {lots.length > 0 ? (
+              <p className="font-sans text-sm leading-6 text-bark/70">
+                Atualizado a cada hora, com o preço e a quantidade de cada lote.
+              </p>
+            ) : null}
           </div>
 
           <Suspense

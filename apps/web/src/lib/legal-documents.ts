@@ -22,6 +22,8 @@ type LegalSection = {
 export type LegalDocument = {
   slug: LegalDocumentSlug;
   title: string;
+  // Longer <title> for search results when `title` alone is too short.
+  seoTitle?: string;
   eyebrow: string;
   description: string;
   summary: string;
@@ -153,6 +155,7 @@ const legalDocuments = {
   termos: {
     slug: "termos",
     title: "Termos de Uso",
+    seoTitle: "Termos de Uso da plataforma",
     eyebrow: "Base contratual geral",
     description:
       "Regras gerais de acesso e uso da plataforma Frescari por compradores, produtores e administradores.",
@@ -332,6 +335,7 @@ const legalDocuments = {
   marketplace: {
     slug: "marketplace",
     title: "Termos Comerciais",
+    seoTitle: "Termos Comerciais do marketplace",
     eyebrow: "Regras da operação comercial",
     description:
       "Papéis das partes, frete, produtos proibidos e prazo de resposta a disputas na operação comercial entre produtores e compradores.",
@@ -699,6 +703,6 @@ export function createLegalMetadata(slug: LegalDocumentSlug): Metadata {
   return buildSeoMetadata({
     description: document.description,
     path: getLegalDocumentPath(slug),
-    title: `${document.title} | Frescari`,
+    title: `${document.seoTitle ?? document.title} | Frescari`,
   });
 }
